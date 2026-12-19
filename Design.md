@@ -64,7 +64,17 @@ type View interface {
 - `Theme` is a struct of `RGBA` colours plus `ControlH`; `DefaultTheme()` is the dark palette.
 - `Rect`, `Size`, `RGBA`, `Event`, `EventKind`, `Key*` scancodes, `Button*` styles.
 
-Apps own their data; the toolkit draws and routes input. Not yet there: table, dialogs, tree, split panes, number input, dropdown widget (use `OpenPopup`), per-metric theming beyond `ControlH`.
+### Shell, loop, modals, menus (additive)
+
+- `Config`: `Root` (one View owns the window; no pages, toolbar or status bar), `Borderless`, `HitTest(x, y int32) int` (device pixels; returns `HitNormal`, `HitDrag` or `HitResize*`), `Icon`, `MinSize`, `Hidden`, `Maximized`.
+- `App`: `Show`, `Raise`, `SetTitle`, `Maximized`, `Maximize`, `Restore`, `Minimize`, `WindowHandle`, `Scale`, `Invalidate`, `Every(d, fn) (stop)`, `Clipboard`, `SetClipboard`, `PushModal`, `PopModal`.
+- Events: `EventKeyUp`, `EventDropFile` (path in `Text`); `Event.Alt`, `Event.Repeat`; `KeyF10`, `KeyLAlt`, `KeyRAlt`.
+- Modals: a stack; only the top one gets input, the ones below are drawn dimmed (`Theme.Backdrop`). Esc closes the top unless its `Event` handles it; focus returns on close; an optional `Closed()` method on the View is called. `Dialog{Title, Body, BodySize, Left, Right}` with `DialogButton{Label, Do, Default, Cancel, Keep}`: Enter presses the default button, Esc the cancel one.
+- Menus: `MenuItem{Label, Shortcut, Separator, Disabled, Checked, Sub, Do}`, `Canvas.OpenMenuItems`, `MenuBar{Menus}` (click, hover-switch, F10, Alt tap, arrow keys). `OpenMenu([]string)` is unchanged.
+- `Canvas.Status(s)` sets the status bar text for one frame (page mode only); `Canvas.App()`; `Canvas.Focus` takes a `*Field` or a `*TextArea`; both have `ReadOnly` and `Disabled`.
+- `sdl` gained `PushEvent`.
+
+Apps own their data; the toolkit draws and routes input. Not yet there: table, tree, split panes, number input, dropdown widget (use `OpenPopup`), per-metric theming beyond `ControlH`.
 
 ## Extraction plan
 
