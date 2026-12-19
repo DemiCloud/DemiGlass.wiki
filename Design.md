@@ -1,0 +1,80 @@
+# DemiGlass design
+
+Status: **unstable**. Nothing here is a compatibility promise before v1.0. Rename, move or delete freely.
+
+## Goals
+
+- One static Go binary per app. No cgo. SDL2 shared library loaded at run time (`dl` + `sdl`), `SDL2.dll` beside the exe on Windows.
+- Software-drawn widgets, Go fonts (`golang.org/x/image`), identical look on Windows, Linux and Steam Deck.
+- Immediate-style drawing with retained app state: apps own their data, the toolkit draws and routes input.
+- Shared by AproPoEs (first), net-scope (port of its Win32 GUI), doszer (last).
+
+## Principles
+
+Simplicity, usability and performance come first. Win32-like controls, cross-platform. Keep the API small and plain. Fancy is not banned, but it has the lowest priority when a trade-off forces a choice.
+
+## Non-goals
+
+- Native look and feel, accessibility toolkits, GPU rendering, web views.
+- Backwards compatibility before v1.0.
+
+## Packages
+
+| Package | Role | State |
+|---|---|---|
+| `dl` | `dlopen`/`LoadLibrary` + symbol lookup | copied from doszer, works |
+| `sdl` | minimal SDL2 binding (window, renderer, texture, events, clipboard) | copied, works |
+| `ui` | `App`, `View`, `Canvas`, `Theme`, layers, hit testing, widgets | first cut: exported App/Canvas/Theme/Field/TextArea; widgets are Canvas methods |
+
+## What `ui` must provide
+
+Existing (ported from doszer, in `ui/`): fill/round/outline, text and selectable text, button (normal/on/accent/ghost), checkbox, single-line field, text area, popup menus, scrollbar, tooltip, modal and popup layers, DPI scaling, focus handling.
+
+Required by AproPoEs: pages/tabs, status bar, wrapped read-only result view, background-job-to-UI handoff (`Post(func())` wakes the loop), settings form (fields, checkboxes, dropdown, number input).
+
+Required by net-scope's Win32 GUI (surveyed from `cmd/gui-win`, ~14k lines):
+
+- **Table / list view** (`fw_listview.go`): columns with width, alignment and visibility; click-to-sort with indicator; multi-select and select all; copy rows as TSV, CSV or JSON; per-column header menu and "edit columns" dialog; column width and sort persistence; row context menu; zebra rows; hit test at cursor.
+- **Snapshot dialog** (`fw_snapshot_dialog.go`): generic `Dialog[T]` with column spec, button spec, async row loading (`AddRow`, `LoadingDone`), refresh, loading hint, filter box. Covers most `dialog_*` windows (ARP cache, connections, DNS cache, routes, event log, interfaces).
+- **Modal dialogs** (`fw_dialog.go`): centred on parent, button row (left group and right group), default button, separator, body text, checkboxes, dropdown button menus.
+- **Info / stats panel** (`fw_statspanel.go`): header plus read-only list, resizable.
+- **Forms** for port scan, probe, WOL, MAC lookup, hosts file editor: fields, checkboxes, number and address inputs, multi-line editor, progress and result lists.
+- Main window: menu bar, toolbar, tree or list of hosts, split panes, status bar, tray icon (platform glue, outside the toolkit core).
+
+Required by doszer (when migrated): its existing `internal/gui` is the superset; the toolkit absorbs the generic parts and doszer keeps menus, library and dashboard code.
+
+Likely gaps in the current seed: table, tree, split pane, tabs, dropdown, scroll container with layout, menu bar, dialog framework, progress bar, charts (for dashboards), keyboard navigation, IME/text input beyond SDL text events.
+
+## Public API (first cut, will change)
+
+```go
+app := ui.New(ui.Config{Title: "App", Size: ui.Size{W: 900, H: 680}}) // Config also has Theme *Theme, SDL string
+app.AddPage("Price", priceView)       // a tab; the toolbar shows the tabs, a status bar sits below
+err := app.Run()                      // blocks; Post and Quit are safe from any goroutine
+
+type View interface {
+    Draw(c *ui.Canvas, r ui.Rect)     // draw and register widgets for this frame
+    Event(e ui.Event) bool            // keys, text, wheel, mouse; true if handled (checked before the focused field)
+}
+```
+
+- `App`: `New`, `AddPage`, `Run`, `Post(fn)` (runs `fn` on the UI goroutine, wakes the loop through `SDL_PushEvent`), `Quit`, `SetTheme`.
+- `Canvas` (immediate-mode, valid inside `Draw`): `Fill`, `Round`, `Outline`, `Text`, `MonoText`, `TextWidth`, `LineHeight`, `Wrap`, `Ellipsize`, `Button`, `Checkbox`, `Field`, `TextArea`, `Focus`, `Scrollbar`, `Tooltip`, `OpenMenu`, `OpenPopup`, `Say`, `OnClick`, `Hovered`, `PushClip`, `PopClip`, `SelText`, `Px`, `Mouse`, `Theme`.
+- `Field` (single line: `Text`, `Placeholder`, `OnEnter`, `OnChange`, `Nav`, `Set`) and `TextArea` (`NewTextArea`, `Set`, `Text`, `Insert`) hold their own state.
+- `Theme` is a struct of `RGBA` colours plus `ControlH`; `DefaultTheme()` is the dark palette.
+- `Rect`, `Size`, `RGBA`, `Event`, `EventKind`, `Key*` scancodes, `Button*` styles.
+
+Apps own their data; the toolkit draws and routes input. Not yet there: table, dialogs, tree, split panes, number input, dropdown widget (use `OpenPopup`), per-metric theming beyond `ControlH`.
+
+## Extraction plan
+
+1. Settle AproPoEs' GUI under real use (the gate: "stable").
+2. Export `App`, `View`, theme and the existing widgets here; AproPoEs imports them (about an hour).
+3. Add table, dialog framework, tabs, dropdown, menu bar driven by net-scope's needs; port net-scope's Win32 GUI.
+4. Migrate doszer last.
+
+Step 2 is done here as a first cut (`ui/` exports App, View, Canvas, Theme, Field, TextArea); AproPoEs still uses its own copy.
+
+## Versioning
+
+`v0.x` tags only. Apps pin an exact commit or tag and update deliberately.
