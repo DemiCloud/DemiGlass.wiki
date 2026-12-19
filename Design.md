@@ -95,6 +95,17 @@ net-scope is table-heavy and light-themed. It need not look like native Win32 or
 - Light theme.
 - Tool windows (e.g. "ARP Cache") are separate top-level windows with their own minimise, maximise and close. Needs more than one OS window; in-window modals (e.g. "About") stay as they are.
 
+## User settings and themes (planned, 2026-12-18)
+
+Every DemiGlass app takes the same GUI settings from a `[gui]` section of its own TOML config, so users learn them once. Nothing is released yet, so names may still change freely.
+
+- Layers: DemiGlass defaults, then the app's defaults, then the user's `[gui]`. Missing keys keep their default. Unknown keys and bad values warn and fall back; they never stop the app.
+- First keys: `theme` (`dark`, `light`, later `system`, or a theme name or file), colour overrides as hex (`[gui.colors]`), `scale`, `font`, `rounded`, `backend` (`native` or `sdl`), `soft`.
+- The app decides structure (its own title bar, layout); settings are only look and accessibility.
+- Themes are TOML files holding colours (and later metrics), so people can publish and share them. A theme can name another as its base and override some colours.
+- Loading theme files means DemiGlass reads TOML itself: one pure-Go dependency, still a single static binary. With that, a shared per-user settings file (user config folder) applied to all apps, under each app's `[gui]`, comes cheaply.
+- Order: light theme (net-scope needs it), then `ui.Settings` and theme files, then AproPoEs moves its `[gui] soft` to the shared keys.
+
 ## Extraction plan
 
 1. Settle AproPoEs' GUI under real use (the gate: "stable").
