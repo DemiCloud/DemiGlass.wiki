@@ -135,7 +135,7 @@ Every DemiGlass app (doszer, net-scope, AproPoEs so far) takes the same GUI sett
 - Done: light theme, `ui.Settings` (`Resolve(base)` returns the theme and warnings; `ColorKeys`, `ParseColor`), and the system default: an app that sets nothing follows the OS (`App.FollowSystem`, `App.Following`, `App.Dark`); `SetTheme` or `Config.Theme` ends it.
 - `Config.Settings` takes the decoded `[gui]` table directly: `theme` (empty or `system` follows the OS, with `[gui.colors]` applied to both dark and light), and `scale` (also scales the initial and minimum window size). Bad entries go to the log. `Config.Theme` and `Config.Scale` win when set.
 - Colour keys: background, bar, menu_bar, popup, surface, surface_hover, highlight, field, button, button_on, button_accent, button_danger, accent, selection, text, muted, faint, line, error, disabled, shadow, backdrop, scroll_track, scroll_thumb.
-- Not yet read: `font`, `rounded`, `backend`, `soft`. Next: AproPoEs moves its `[gui] soft` to the shared keys.
+- `rounded = false` squares every corner. `soft` is reserved (the painter is always software here). Not yet read: `font`, `backend`. AproPoEs can drop its own `[gui] soft`.
 
 ## Extraction plan
 
