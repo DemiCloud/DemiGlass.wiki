@@ -53,4 +53,4 @@ Borderless/title-bar hit-test, min size, maximise/restore, icon, file drop and D
 
 - Win32: no key-ups on focus loss. Borderless shadow and rounded corners on Windows 11 not yet requested from DWM.
 - X11: no input method (dead keys and compose give no text), no MIT-SHM, clipboard lost when the window closes, no live-resize frame, fixed double-click time.
-- All: no horizontal wheel on X11 and Wayland, one window per app.
+- All: no horizontal wheel on X11 and Wayland, no child window position or owner (extra windows come from `App.NewWindow`: one thread and backend each, one UI lock).
