@@ -169,3 +169,25 @@ GroupBox is a titled frame; Draw returns the inner rect. ScrollView clips and sc
 ## Separator, Link, Expander, ContextMenu, typed Spin
 
 Separator is a 1px rule. Link is accent text, underlined on hover (CursorHand), a Tab stop. Expander is a disclosure header (reuses the Tree triangle); the caller draws the body only when Open. Canvas.ContextMenu(r, items) opens the normal popup menu on a right click inside r; call it before drawing the content in r. Spin accepts typed numbers: click the text or type digits, Enter commits (clamped), Esc cancels. Shell demo: Tabs page, Overview tab.
+
+## Undo, SelectableText, edit menu
+
+Field and TextArea keep an undo and redo history (`ui/undo.go`, 200 steps). Ctrl+Z undoes; Ctrl+Y or Ctrl+Shift+Z redoes. A run of typing, or of deleting, with the caret where the last edit left it is one step; a space starts a new typing step, and paste, cut or an edit that replaces a selection is its own step. If the app assigns `Text` itself, the history no longer matches and is dropped.
+
+`Canvas.SelectableText(region, line, s, x, y, size, bold, col)` (`ui/selectable.go`) draws like Text and lets the user drag, double-click a word, triple-click a line, and copy with Ctrl+C or a right-click menu. Lines that belong together share a region name and are numbered from 0 top to bottom; a drag runs across lines of one region and the copy joins them with newlines. Draw every line of a region each frame, even when scrolled out of view, or it copies as empty. Regions are forgotten at the end of each frame. A negative line draws plain Text.
+
+A right click in a Field or TextArea opens the standard edit menu (`ui/editmenu.go`): Undo, Redo, Cut, Copy, Paste, Delete, Select All, each with its shortcut shown. Items grey out when they cannot apply (nothing selected, empty history, empty clipboard, no text). The caret moves to the pointer unless the click is inside the selection. A ReadOnly field or area still selects and copies; the editing items are greyed.
+
+## DatePicker: Format, mask, calendar
+
+`DatePicker.Format` is a Go time layout (default `2006-01-02`, ISO 8601). In a numeric layout (only `2006`, `06`, `01`, `1`, `02`, `2` and punctuation separators; `ui/datemask.go`) the text is a mask. A faint ghost template (`YYYY-MM-DD`) shows behind it and each typed digit replaces its template character in place, so the text is drawn in the monospace font to keep the columns aligned. Separators are not typed: they are added when a field fills, and a typed `/`, `.` or `-` ends the current field, zero-padding a lone digit when the layout is padded. Backspace removes the last digit; other characters and extra digits are ignored. A finished month or day out of range shows red. Layouts with month or day names are edited as plain text and read with Format.
+
+An open calendar follows the typing: as each field is finished (typing `2002` moves it to that year, then the month once the day field starts) the calendar jumps to it, clamped to MinDate/MaxDate and the month's length; a fully parsed date selects its day. The calendar also drills down: click the "Month Year" title for the year's months, click the year there for a page of 20 years; pick the year, then the month, then the day. Esc goes back one level.
+
+## Spin scrubbing
+
+Pressing on a Spin's text and dragging sideways scrubs the value like an invisible slider (`ui/spin.go`): one Step per 6 logical pixels, ten times faster with Shift. The drag starts after a 3px move and carries on if the pointer leaves the box; a press that does not move starts typed editing as before. CursorResizeH shows while hovering the text.
+
+## Focus ring only for the keyboard
+
+The 2px accent focus ring on Radio, Switch and Slider is drawn only when the control got focus by Tab (`kbOn`); a click clears the keyboard focus and so the ring. Radio's circle outline is neutral (Line, Muted on hover) and only the selected dot is Accent; the ring goes round the chosen item, or the first when none is chosen.
