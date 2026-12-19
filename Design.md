@@ -161,3 +161,7 @@ Same pattern as Combo: Draw from the View, Event from its Event, one Tab stop ea
 ## Spin, Splitter, Tree, Switch
 
 Spin is a stepped number box (arrows, wheel, keys). Splitter lays out two panes and returns both rects; Pos survives window resizes. Tree draws TreeNode hierarchies with disclosure glyphs and keyboard navigation. Switch is a toggle. All are Tab stops. CursorResizeV exists for horizontal dividers. Shell demo: Tabs page, third tab.
+
+## GroupBox, ScrollView, Toast, DatePicker
+
+GroupBox is a titled frame; Draw returns the inner rect. ScrollView clips and scrolls content: Draw returns the content rect, End draws the scroll bar; pass child widgets mouse events only where Visible is true. App.Toast (or Canvas.Toast) shows a transient message for 3s, up to 3 stacked. DatePicker shows a date and opens a popup calendar (arrows, PgUp/PgDn change month, Delete clears). Shell demo: Tabs page, Overview tab.
