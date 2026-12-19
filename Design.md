@@ -191,3 +191,10 @@ Pressing on a Spin's text and dragging sideways scrubs the value like an invisib
 ## Focus ring only for the keyboard
 
 The 2px accent focus ring on Radio, Switch and Slider is drawn only when the control got focus by Tab (`kbOn`); a click clears the keyboard focus and so the ring. Radio's circle outline is neutral (Line, Muted on hover) and only the selected dot is Accent; the ring goes round the chosen item, or the first when none is chosen.
+
+## Editable Combo, Label, Tooltip, triple-click
+
+- `Combo.Editable`: type into the box; the list filters as you type. Enter commits the chosen item or the typed text (`OnChange(-1)` for free text); Esc reverts.
+- `Label{Text, Bold, Muted, Wrap}.Draw(c, x, y, w)` returns its height.
+- `Canvas.Tooltip(r, text)`: shown after 500ms of rest over r; move, click or key dismisses it.
+- Field and TextArea: triple-click selects the whole text (Field) or line (TextArea). Dragging a selection past the top or bottom of a TextArea scrolls it.
