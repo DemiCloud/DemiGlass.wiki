@@ -30,7 +30,9 @@ Borderless/title-bar hit-test, min size, maximise/restore, icon, file drop and D
 ## Per OS
 
 - Windows: user32/gdi32 via `syscall`; `StretchDIBits` to present; `WM_NCHITTEST` for the title bar.
-- Linux: X11 protocol over the socket in pure Go; `PutImage` (MIT-SHM optional); XWayland covers Wayland sessions.
+- Linux X11: X11 protocol over the socket in pure Go; `PutImage` (MIT-SHM optional).
+- Linux Wayland: hand-written pure-Go client (wl_shm buffers, xdg-shell, wl_seat, wl_data_device, xdg-decoration, cursor-shape with a bitmap fallback). Chosen when `WAYLAND_DISPLAY` is set and the socket opens, else X11; `DEMIGLASS_BACKEND=wayland|x11` forces one. Borderless windows and compositors with no frame (GNOME) get a 4px client-side resize band. Not yet: fractional scale, file drop, horizontal wheel, fullscreen, compose keys, non-text clipboard, client-drawn frame on GNOME.
+- Tests that open real windows run only with `DEMIGLASS_TEST_WINDOWS=1`.
 - macOS: Cocoa via purego, last.
 
 ## Order
