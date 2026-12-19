@@ -88,6 +88,10 @@ type View interface {
 
 `App.cursor` is reset to `CursorArrow` every frame; a widget asks for another shape while it draws (`CursorResizeH` so far) and the shell applies it through the driver's `setCursor` (Win32 `SetCursor` on `WM_SETCURSOR`; X11 glyphs from the `cursor` font). Add a constant and map it in both backends for a new shape.
 
+### Tabs
+
+`Tabs{Titles, Selected, OnChange}`: `Draw(c, r)` paints a 30px strip and returns the rest of `r` for the page, which the app draws itself. Click selects; Ctrl+Tab / Ctrl+Shift+Tab (or Ctrl+PgDn/PgUp) cycle from anywhere; Left/Right/Home/End work once a tab was clicked. Tabs that don't fit share the width and ellipsize their titles.
+
 Apps own their data; the toolkit draws and routes input. Not yet there: tree, split panes, number input, dropdown widget (use `OpenPopup`), per-metric theming beyond `ControlH`.
 
 ## Look and menu behaviour (reference: doszer)
