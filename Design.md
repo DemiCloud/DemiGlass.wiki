@@ -66,11 +66,12 @@ type View interface {
 
 ### Shell, loop, modals, menus (additive)
 
-- `Config`: `Root` (one View owns the window; no pages, toolbar or status bar), `Borderless`, `HitTest(x, y int32) int` (device pixels; returns `HitNormal`, `HitDrag` or `HitResize*`), `Icon`, `MinSize`, `Hidden`, `Maximized`.
+- `Config`: `Root` (one View owns the window; no pages, toolbar or status bar), `Borderless`, `HitTest(x, y int32) int` (device pixels; returns `HitNormal`, `HitDrag` or `HitResize*`), `Icon`, `MinSize`, `Hidden`, `Maximized`, `Scale`, `Log`, `Settings`.
 - `App`: `Show`, `Raise`, `SetTitle`, `Maximized`, `Maximize`, `Restore`, `Minimize`, `WindowHandle`, `Scale`, `Invalidate`, `Every(d, fn) (stop)`, `Clipboard`, `SetClipboard`, `PushModal`, `PopModal`.
 - Events: `EventKeyUp`, `EventDropFile` (path in `Text`); `Event.Alt`, `Event.Repeat`; `KeyF10`, `KeyLAlt`, `KeyRAlt`.
 - Modals: a stack; only the top one gets input, the ones below are drawn dimmed (`Theme.Backdrop`). Esc closes the top unless its `Event` handles it; focus returns on close; an optional `Closed()` method on the View is called. `Dialog{Title, Body, BodySize, Left, Right}` with `DialogButton{Label, Do, Default, Cancel, Keep}`: Enter presses the default button, Esc the cancel one.
-- Menus: `MenuItem{Label, Shortcut, Separator, Disabled, Checked, Sub, Do}`, `Canvas.OpenMenuItems`, `MenuBar{Menus}` (click, hover-switch, F10, Alt tap, arrow keys). `OpenMenu([]string)` is unchanged.
+- Menus: `MenuItem{Label, Shortcut, Separator, Disabled, Checked, CheckedFn, Radio, Sub, Do}` (`CheckedFn` is asked on every draw, so bind it to your own state; `Radio` shows a dot instead of a tick), `Canvas.OpenMenuItems`, `MenuBar{Menus}` (click, hover-switch, F10, Alt tap, arrow keys). `OpenMenu([]string)` is unchanged.
+- Buttons: `ButtonDanger` is for destructive actions (delete, discard); `Theme.ButtonDanger` colours it.
 - `Canvas.Status(s)` sets the status bar text for one frame (page mode only); `Canvas.App()`; `Canvas.Focus` takes a `*Field` or a `*TextArea`; both have `ReadOnly` and `Disabled`.
 - `sdl` gained `PushEvent`.
 
@@ -85,6 +86,7 @@ doszer's GUI is the reference look: dark, flat, rounded cards, a status bar, and
 - An open submenu keeps its parent menu open while the pointer is on the child.
 - F10 or a tap of Alt opens the first menu. Left and Right move between menus.
 - Mnemonics: `&` in a `Menu` or `MenuItem` label marks the hotkey (`&File`); `&&` is a literal `&`. Alt+letter opens the bar menu. In an open menu a bare letter picks the item: a lone match runs (or opens its submenu), several matches cycle, disabled items are skipped. The bar underlines hotkeys only while Alt is held or a menu is open; popups always do. Plain dropdown lists (`OpenPopup`) do not parse `&`.
+- Submenu aim: moving toward an open submenu does not switch rows. The pointer's recent path (origin is the last rest) is extrapolated to the submenu's near edge; while it is heading there the row switch is held, until the pointer stops for 120 ms or 800 ms pass. A resting pointer resets the hold. Parent and submenu overlap by 2 px. Turn on `Config.Log` to see each decision.
 
 ## net-scope needs (from screenshots, 2026-12-18)
 
@@ -101,11 +103,14 @@ net-scope is table-heavy and light-themed. It need not look like native Win32 or
 Every DemiGlass app (doszer, net-scope, AproPoEs so far) takes the same GUI settings from a `[gui]` section of its own TOML config, so users learn them once. Nothing is released yet, so names may still change freely.
 
 - Layers: DemiGlass defaults, then the app's defaults, then the user's `[gui]`. Missing keys keep their default. Unknown keys and bad values warn and fall back; they never stop the app.
-- First keys: `theme` (`dark`, `light`, later `system`), colour overrides as hex (`[gui.colors]`), `scale`, `font`, `rounded`, `backend` (`native` or `sdl`), `soft`.
+- First keys: `theme` (`dark`, `light`, `system`; empty is `system`), colour overrides as hex (`[gui.colors]`), `scale`, `font`, `rounded`, `backend` (`native` or `sdl`), `soft`.
 - The app decides structure (its own title bar, layout); settings are only look and accessibility.
 - Sharing a theme is copying and pasting a `[gui]` block (with its `[gui.colors]`) between configs. No theme files, no shared settings file for now, so DemiGlass reads no TOML: apps decode `[gui]` into `ui.Settings` (toml-tagged) with their own parser.
 - Colour names become a public contract once people share themes: before that, move app-specific colours (doszer's DOS/Shell/OS) out of `Theme` and name the rest by purpose.
-- Order: light theme (net-scope needs it), then `ui.Settings` and theme files, then AproPoEs moves its `[gui] soft` to the shared keys.
+- Done: light theme, `ui.Settings` (`Resolve(base)` returns the theme and warnings; `ColorKeys`, `ParseColor`), and the system default: an app that sets nothing follows the OS (`App.FollowSystem`, `App.Following`, `App.Dark`); `SetTheme` or `Config.Theme` ends it.
+- `Config.Settings` takes the decoded `[gui]` table directly: `theme` (empty or `system` follows the OS, with `[gui.colors]` applied to both dark and light), and `scale` (also scales the initial and minimum window size). Bad entries go to the log. `Config.Theme` and `Config.Scale` win when set.
+- Colour keys: background, bar, menu_bar, popup, surface, surface_hover, highlight, field, button, button_on, button_accent, button_danger, accent, selection, text, muted, faint, line, error, disabled, shadow, backdrop, scroll_track, scroll_thumb.
+- Not yet read: `font`, `rounded`, `backend`, `soft`. Next: AproPoEs moves its `[gui] soft` to the shared keys.
 
 ## Extraction plan
 
