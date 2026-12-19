@@ -165,3 +165,7 @@ Spin is a stepped number box (arrows, wheel, keys). Splitter lays out two panes 
 ## GroupBox, ScrollView, Toast, DatePicker
 
 GroupBox is a titled frame; Draw returns the inner rect. ScrollView clips and scrolls content: Draw returns the content rect, End draws the scroll bar; pass child widgets mouse events only where Visible is true. App.Toast (or Canvas.Toast) shows a transient message for 3s, up to 3 stacked. DatePicker shows a date and opens a popup calendar (arrows, PgUp/PgDn change month, Delete clears). Shell demo: Tabs page, Overview tab.
+
+## Separator, Link, Expander, ContextMenu, typed Spin
+
+Separator is a 1px rule. Link is accent text, underlined on hover (CursorHand), a Tab stop. Expander is a disclosure header (reuses the Tree triangle); the caller draws the body only when Open. Canvas.ContextMenu(r, items) opens the normal popup menu on a right click inside r; call it before drawing the content in r. Spin accepts typed numbers: click the text or type digits, Enter commits (clamped), Esc cancels. Shell demo: Tabs page, Overview tab.
