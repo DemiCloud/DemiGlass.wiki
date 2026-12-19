@@ -76,6 +76,15 @@ type View interface {
 
 Apps own their data; the toolkit draws and routes input. Not yet there: table, tree, split panes, number input, dropdown widget (use `OpenPopup`), per-metric theming beyond `ControlH`.
 
+## Look and menu behaviour (reference: doszer)
+
+doszer's GUI is the reference look: dark, flat, rounded cards, a status bar, and a dimmed backdrop behind modals. These menu behaviours were learned the hard way and must not regress. They are invisible until they break:
+
+- The menu bar can sit in the title row, beside the min/max/close buttons, using `Config.Borderless` plus `HitTest`. This is optional; a normal title bar also works.
+- While one menu is open, hovering another label on the bar switches to it, with no click needed.
+- An open submenu keeps its parent menu open while the pointer is on the child.
+- F10 or a tap of Alt opens the first menu. Left and Right move between menus.
+
 ## Extraction plan
 
 1. Settle AproPoEs' GUI under real use (the gate: "stable").
