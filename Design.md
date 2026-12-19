@@ -42,7 +42,7 @@ Required by net-scope's Win32 GUI (surveyed from `cmd/gui-win`, ~14k lines):
 
 Required by doszer (when migrated): its existing `internal/gui` is the superset; the toolkit absorbs the generic parts and doszer keeps menus, library and dashboard code.
 
-Likely gaps in the current seed: tree, split pane, tabs, dropdown, scroll container with layout, menu bar, dialog framework, progress bar, charts (for dashboards), keyboard navigation, IME/text input beyond SDL text events.
+Likely gaps in the current seed: tree, split pane, tabs, dropdown, scroll container with layout, menu bar, dialog framework, progress bar, charts (for dashboards), keyboard navigation, IME/text input.
 
 ## Public API (first cut, will change)
 

@@ -1,8 +1,8 @@
 # Backend design
 
-Status: SDL was dropped (2026-12-18): Windows (Win32) and Linux (X11) are native-only and build to a single static binary. macOS has no backend yet and is deferred; Run returns an error there.
+Status: Windows (Win32) and Linux (X11) are implemented and build to a single static binary. macOS is deferred; Run returns an error there.
 
-Goal: single static binary, no cgo, no companion libraries. Replaces the runtime-loaded SDL path.
+Goal: single static binary, no cgo, no companion libraries.
 
 Not covered: accessibility (UIA / AT-SPI / NSAccessibility). Self-drawn widgets must publish their own tree, which is separate later work.
 
@@ -32,15 +32,14 @@ Borderless/title-bar hit-test, min size, maximise/restore, icon, file drop and D
 - Windows: user32/gdi32 via `syscall`; `StretchDIBits` to present; `WM_NCHITTEST` for the title bar.
 - Linux: X11 protocol over the socket in pure Go; `PutImage` (MIT-SHM optional); XWayland covers Wayland sessions.
 - macOS: Cocoa via purego, last.
-- SDL: removed. A future macOS backend would be Cocoa.
 
 ## Order
 
-1. Extract the interface; the SDL backend implements it (no behaviour change). Done.
-2. Software rasteriser replaces `RenderFillRect`/`RenderCopy`/clip/textures. Done (`ui/painter_soft.go`).
+1. Extract the backend interface. Done.
+2. Software rasteriser (fill, clip, blit, textures). Done (`ui/painter_soft.go`).
 3. Windows backend. Done (`ui/backend_win32.go`).
 4. X11 backend. Done (`ui/backend_x11.go`, using the pure-Go `github.com/jezek/xgb`).
-5. Done: native is the only backend; SDL, `dl` and the `nosdl` tag are gone.
+5. Native backends are the only backends. Done.
 
 ## Selecting a backend (as built)
 

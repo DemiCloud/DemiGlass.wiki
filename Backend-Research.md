@@ -6,9 +6,9 @@ Evidence is mostly self-reported READMEs and search summaries. Nothing here was 
 
 ## Verdict
 
-SDL (runtime-loaded via purego) meets "no cgo" but not "single binary": it needs `SDL2.dll`/`libSDL2.so` shipped alongside. Embedding the DLL and unpacking it at start-up is a workaround, not static linking.
+A pure-Go, no-cgo window needs no companion library only if the platform layer talks to the OS directly.
 
-DemiGlass lays out and rasterises text with Go fonts, but fills, clipping and glyph/image blits currently go through the SDL renderer (`RenderFillRect`, `RenderCopy`, `RenderSetClipRect`, textures; about 85 `sdl.*` symbols used by `ui`). A pure-Go backend therefore needs either a small software rasteriser (fill, clip, alpha blit into one RGBA buffer, then one present call) or a renderer interface. A software buffer is the simpler fit. The platform layer then only needs: a window, input events, blit a pixel buffer, clipboard, cursor, DPI. That is small enough to write directly per OS, with no third-party native library.
+DemiGlass lays out and rasterises text with Go fonts, so the backend needs a small software rasteriser (fill, clip, alpha blit into one RGBA buffer, then one present call). The platform layer then only needs: a window, input events, blit a pixel buffer, clipboard, cursor, DPI. That is small enough to write directly per OS, with no third-party native library.
 
 Proposed `backend` interface, one implementation per OS:
 
@@ -17,7 +17,6 @@ Proposed `backend` interface, one implementation per OS:
 | Windows | user32/gdi32 via `syscall`/`x/sys/windows` (system DLLs, always present) | none |
 | Linux / Steam Deck | X11 wire protocol in pure Go (e.g. xgb); XWayland covers Wayland desktops | none |
 | macOS | Cocoa via purego (system frameworks) | none; lowest priority |
-| Any (optional) | keep SDL backend for odd platforms | SDL lib |
 
 Open risks: native Wayland (no X11) needs its own backend; macOS via purego is the least proven; X11 clipboard and IME need care.
 
