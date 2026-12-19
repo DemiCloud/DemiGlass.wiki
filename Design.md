@@ -146,6 +146,10 @@ Every DemiGlass app (doszer, net-scope, AproPoEs so far) takes the same GUI sett
 
 Step 2 is done here as a first cut (`ui/` exports App, View, Canvas, Theme, Field, TextArea); AproPoEs still uses its own copy.
 
+## Keyboard focus
+
+Tab / Shift+Tab walk the stops registered each frame (buttons, checkboxes, fields; only the topmost layer registers), wrapping. Enter or Space presses a focused button or checkbox; Esc drops the focus; a click clears it. A focused button or checkbox gets a 2px Accent ring. Combo, Tabs and Table keep their own focus and are not yet in the Tab order.
+
 ## Versioning
 
 `v0.x` tags only. Apps pin an exact commit or tag and update deliberately.
