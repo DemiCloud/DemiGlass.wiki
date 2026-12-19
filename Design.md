@@ -85,6 +85,16 @@ doszer's GUI is the reference look: dark, flat, rounded cards, a status bar, and
 - An open submenu keeps its parent menu open while the pointer is on the child.
 - F10 or a tap of Alt opens the first menu. Left and Right move between menus.
 
+## net-scope needs (from screenshots, 2026-12-18)
+
+net-scope is table-heavy and light-themed. It need not look like native Win32 or Windows 9x/XP, only like a desktop application.
+
+- Table: sort by clicking a header, drag headers to reorder columns, resize columns, live row filter from a search field, horizontal scroll, ellipsis on cut-off cells, striped rows.
+- Tabs, dropdown (combo box), checkbox, disabled buttons, placeholder text in empty views.
+- Status bar with several sections.
+- Light theme.
+- Tool windows (e.g. "ARP Cache") are separate top-level windows with their own minimise, maximise and close. Needs more than one OS window; in-window modals (e.g. "About") stay as they are.
+
 ## Extraction plan
 
 1. Settle AproPoEs' GUI under real use (the gate: "stable").
