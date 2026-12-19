@@ -4,7 +4,7 @@ Status: **unstable**. Nothing here is a compatibility promise before v1.0. Renam
 
 ## Goals
 
-- One static Go binary per app. No cgo. SDL2 shared library loaded at run time (`dl` + `sdl`), `SDL2.dll` beside the exe on Windows.
+- One static Go binary per app. No cgo, no companion libraries; native Win32 and X11 backends (macOS deferred).
 - Software-drawn widgets, Go fonts (`golang.org/x/image`), identical look on Windows, Linux and Steam Deck.
 - Immediate-style drawing with retained app state: apps own their data, the toolkit draws and routes input.
 - Shared by AproPoEs (first), net-scope (port of its Win32 GUI), doszer (last).
@@ -23,7 +23,6 @@ Simplicity, usability and performance come first. Win32-like controls, cross-pla
 | Package | Role | State |
 |---|---|---|
 | `dl` | `dlopen`/`LoadLibrary` + symbol lookup | copied from doszer, works |
-| `sdl` | minimal SDL2 binding (window, renderer, texture, events, clipboard) | copied, works |
 | `ui` | `App`, `View`, `Canvas`, `Theme`, layers, hit testing, widgets | first cut: exported App/Canvas/Theme/Field/TextArea; widgets are Canvas methods |
 
 ## What `ui` must provide
@@ -48,7 +47,7 @@ Likely gaps in the current seed: table, tree, split pane, tabs, dropdown, scroll
 ## Public API (first cut, will change)
 
 ```go
-app := ui.New(ui.Config{Title: "App", Size: ui.Size{W: 900, H: 680}}) // Config also has Theme *Theme, SDL string
+app := ui.New(ui.Config{Title: "App", Size: ui.Size{W: 900, H: 680}}) // Config also has Theme *Theme
 app.AddPage("Price", priceView)       // a tab; the toolbar shows the tabs, a status bar sits below
 err := app.Run()                      // blocks; Post and Quit are safe from any goroutine
 
@@ -58,7 +57,7 @@ type View interface {
 }
 ```
 
-- `App`: `New`, `AddPage`, `Run`, `Post(fn)` (runs `fn` on the UI goroutine, wakes the loop through `SDL_PushEvent`), `Quit`, `SetTheme`.
+- `App`: `New`, `AddPage`, `Run`, `Post(fn)` (runs `fn` on the UI goroutine, wakes the loop), `Quit`, `SetTheme`.
 - `Canvas` (immediate-mode, valid inside `Draw`): `Fill`, `Round`, `Outline`, `Text`, `MonoText`, `TextWidth`, `LineHeight`, `Wrap`, `Ellipsize`, `Button`, `Checkbox`, `Field`, `TextArea`, `Focus`, `Scrollbar`, `Tooltip`, `OpenMenu`, `OpenPopup`, `Say`, `OnClick`, `Hovered`, `PushClip`, `PopClip`, `SelText`, `Px`, `Mouse`, `Theme`.
 - `Field` (single line: `Text`, `Placeholder`, `OnEnter`, `OnChange`, `Nav`, `Set`) and `TextArea` (`NewTextArea`, `Set`, `Text`, `Insert`) hold their own state.
 - `Theme` is a struct of `RGBA` colours plus `ControlH`; `DefaultTheme()` is the dark palette.
@@ -73,7 +72,6 @@ type View interface {
 - Menus: `MenuItem{Label, Shortcut, Separator, Disabled, Checked, CheckedFn, Radio, Sub, Do}` (`CheckedFn` is asked on every draw, so bind it to your own state; `Radio` shows a dot instead of a tick), `Canvas.OpenMenuItems`, `MenuBar{Menus}` (click, hover-switch, F10, Alt tap, arrow keys). `OpenMenu([]string)` is unchanged.
 - Buttons: `ButtonDanger` is for destructive actions (delete, discard); `Theme.ButtonDanger` colours it.
 - `Canvas.Status(s)` sets the status bar text for one frame (page mode only); `Canvas.App()`; `Canvas.Focus` takes a `*Field` or a `*TextArea`; both have `ReadOnly` and `Disabled`.
-- `sdl` gained `PushEvent`.
 
 Apps own their data; the toolkit draws and routes input. Not yet there: table, tree, split panes, number input, dropdown widget (use `OpenPopup`), per-metric theming beyond `ControlH`.
 
