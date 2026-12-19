@@ -157,3 +157,7 @@ Tab / Shift+Tab walk the stops registered each frame (buttons, checkboxes, field
 ## Radio, Slider, Progress, List
 
 Same pattern as Combo: Draw from the View, Event from its Event, one Tab stop each (Progress has none). Radio is one stop for the whole group (arrows move). Slider drags and takes Left/Right/PgUp/PgDn/Home/End. List scrolls, has a scrollbar, Enter or double-click calls OnActivate. The shell demo shows them on the Tabs page, Settings tab.
+
+## Spin, Splitter, Tree, Switch
+
+Spin is a stepped number box (arrows, wheel, keys). Splitter lays out two panes and returns both rects; Pos survives window resizes. Tree draws TreeNode hierarchies with disclosure glyphs and keyboard navigation. Switch is a toggle. All are Tab stops. CursorResizeV exists for horizontal dividers. Shell demo: Tabs page, third tab.
