@@ -69,11 +69,26 @@ type View interface {
 - `App`: `Show`, `Raise`, `SetTitle`, `Maximized`, `Maximize`, `Restore`, `Minimize`, `WindowHandle`, `Scale`, `Invalidate`, `Every(d, fn) (stop)`, `Clipboard`, `SetClipboard`, `PushModal`, `PopModal`.
 - Events: `EventKeyUp`, `EventDropFile` (path in `Text`); `Event.Alt`, `Event.Repeat`; `KeyF10`, `KeyLAlt`, `KeyRAlt`.
 - Modals: a stack; only the top one gets input, the ones below are drawn dimmed (`Theme.Backdrop`). Esc closes the top unless its `Event` handles it; focus returns on close; an optional `Closed()` method on the View is called. `Dialog{Title, Body, BodySize, Left, Right}` with `DialogButton{Label, Do, Default, Cancel, Keep}`: Enter presses the default button, Esc the cancel one.
-- Menus: `MenuItem{Label, Shortcut, Separator, Disabled, Checked, CheckedFn, Radio, Sub, Do}` (`CheckedFn` is asked on every draw, so bind it to your own state; `Radio` shows a dot instead of a tick), `Canvas.OpenMenuItems`, `MenuBar{Menus}` (click, hover-switch, F10, Alt tap, arrow keys). `OpenMenu([]string)` is unchanged.
+- Menus: `MenuItem{Label, Shortcut, Separator, Disabled, Checked, CheckedFn, Radio, KeepOpen, Sub, Do}` (`CheckedFn` is asked on every draw, so bind it to your own state; `Radio` shows a dot instead of a tick; a chosen item closes the menu unless `KeepOpen`), `Canvas.OpenMenuItems`, `MenuBar{Menus}` (click, hover-switch, F10, Alt tap, arrow keys). `OpenMenu([]string)` is unchanged.
 - Buttons: `ButtonDanger` is for destructive actions (delete, discard); `Theme.ButtonDanger` colours it.
 - `Canvas.Status(s)` sets the status bar text for one frame (page mode only); `Canvas.App()`; `Canvas.Focus` takes a `*Field` or a `*TextArea`; both have `ReadOnly` and `Disabled`.
 
-Apps own their data; the toolkit draws and routes input. Not yet there: table, tree, split panes, number input, dropdown widget (use `OpenPopup`), per-metric theming beyond `ControlH`.
+### Table
+
+`Table{Columns, Len, Cell, Less, Key, OnSelect, OnOpen, OnMenu, NoStripes, Placeholder}`, drawn with `t.Draw(c, rect)` and fed events with `t.Event(e)` from the owning View. The app owns the data: `Len` and `Cell(row, col)` are asked for what is on screen, so only visible rows cost anything (50,000 rows sort and filter in about a quarter of a second). `Column{Title, Width, Align, Hidden, NoSort}`; `Width` is in logical pixels.
+
+- Sort: a header click cycles ascending, descending, neutral (data order, no arrow). Numbers compare as numbers, text without case, or set `Less`. Every sortable column reserves the arrow's room, so labels never move. `SortBy(col, desc)` (-1 for neutral), `SortState()`.
+- Filter: `SetFilter(s)` keeps rows where any shown cell contains `s`. `Shown()` counts them.
+- Selection: click, Ctrl+click, Shift+click and drag, plus Up, Down, PageUp, PageDown, Home, End (Shift extends), Ctrl+A, Esc. `Selected()`, `Select(rows...)`, `SelectAll()`, `Cursor()`, `ScrollTo(row)`. Rows are data indexes. Set `Key(row)` to a stable identity and the selection and cursor follow their rows through `Refresh` when rows are added, removed or reordered.
+- Columns: drag a header to reorder, drag its right edge (a hitbox about 8 px wide) to resize, double-click the edge to fit the widest cell, right-click a header to show or hide columns. The pointer becomes a left-right arrow over an edge. `Layout()` and `SetLayout(s)` save and restore order, widths, visibility and sort as one string; `ColumnOrder`, `SetColumnOrder` do the order alone.
+- Copy: Ctrl+C or `TSV()`, `CSV()`: the selected rows (the cursor row if none), shown columns only.
+- `OnOpen(row)` is a double click or Enter, `OnMenu(row)` returns the context menu items (-1 for empty space).
+
+### Cursor
+
+`App.cursor` is reset to `CursorArrow` every frame; a widget asks for another shape while it draws (`CursorResizeH` so far) and the shell applies it through the driver's `setCursor` (Win32 `SetCursor` on `WM_SETCURSOR`; X11 glyphs from the `cursor` font). Add a constant and map it in both backends for a new shape.
+
+Apps own their data; the toolkit draws and routes input. Not yet there: tree, split panes, number input, dropdown widget (use `OpenPopup`), per-metric theming beyond `ControlH`.
 
 ## Look and menu behaviour (reference: doszer)
 
