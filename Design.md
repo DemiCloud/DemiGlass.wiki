@@ -96,6 +96,10 @@ type View interface {
 
 `Combo{Items, Selected, Placeholder, Disabled, OnChange}`: `Draw(c, x, y, w)` paints a ControlH-tall box; a click, or Enter/Space/F4/Alt+Down once focused, opens the list (the existing popup). Up/Down/Home/End change the item without opening. `Selected` is -1 for no choice.
 
+### StatusBar
+
+`StatusBar{Sections []StatusSection}`; a section has `Text`, `Width` (0 shares the leftover), `Align`, `OnClick` (makes it a button), `Tip`. The app reserves `Height(c)` at the bottom and calls `Draw(c, r)` there. A `Say` message replaces the first section until the next one. (`Canvas.Status` only feeds the old page-mode bar, not a Root app.)
+
 Apps own their data; the toolkit draws and routes input. Not yet there: tree, split panes, number input, dropdown widget (use `OpenPopup`), per-metric theming beyond `ControlH`.
 
 ## Look and menu behaviour (reference: doszer)
