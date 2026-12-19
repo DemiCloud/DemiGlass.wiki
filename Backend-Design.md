@@ -1,6 +1,10 @@
-# Backend design (draft, not approved)
+# Backend design
 
-Goal: single static binary, no cgo, no companion libraries. Replaces the runtime-loaded SDL path. Nothing here is implemented.
+Status: approved 2026-12-18. SDL stays as the first backend and serves as a migration fallback until each native backend is proven on its platform. Windows and Linux are equal priority, and macOS comes later. Step 1 is in progress.
+
+Goal: single static binary, no cgo, no companion libraries. Replaces the runtime-loaded SDL path.
+
+Not covered: accessibility (UIA / AT-SPI / NSAccessibility). Self-drawn widgets must publish their own tree, which is separate later work.
 
 ## Shape
 
