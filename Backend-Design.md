@@ -1,6 +1,6 @@
 # Backend design
 
-Status: Windows (Win32) and Linux (X11) are implemented and build to a single static binary. macOS is deferred; Run returns an error there.
+Status: Windows (Win32) and Linux (Wayland and X11) are implemented and build to a single static binary. macOS is deferred; Run returns an error there.
 
 Goal: single static binary, no cgo, no companion libraries.
 
@@ -31,7 +31,7 @@ Borderless/title-bar hit-test, min size, maximise/restore, icon, file drop and D
 
 - Windows: user32/gdi32 via `syscall`; `StretchDIBits` to present; `WM_NCHITTEST` for the title bar.
 - Linux X11: X11 protocol over the socket in pure Go; `PutImage` (MIT-SHM optional).
-- Linux Wayland: hand-written pure-Go client (wl_shm buffers, xdg-shell, wl_seat, wl_data_device, xdg-decoration, cursor-shape with a bitmap fallback). Chosen when `WAYLAND_DISPLAY` is set and the socket opens, else X11; `DEMIGLASS_BACKEND=wayland|x11` forces one. Borderless windows and compositors with no frame (GNOME) get a 4px client-side resize band. Not yet: fractional scale, file drop, horizontal wheel, fullscreen, compose keys, non-text clipboard, client-drawn frame on GNOME.
+- Linux Wayland: hand-written pure-Go client (wl_shm buffers, xdg-shell, wl_seat, wl_data_device, xdg-decoration, cursor-shape with a bitmap fallback). Chosen when `WAYLAND_DISPLAY` is set and the socket opens, else X11; `DEMIGLASS_BACKEND=wayland|x11` forces one. Borderless windows and compositors with no frame (GNOME) get a 4px client-side resize band. Fractional scale (wp_fractional_scale + wp_viewporter), file drop and the five basic dead accents work. Not yet: input method, horizontal wheel, fullscreen, non-text clipboard, client-drawn frame on GNOME.
 - Tests that open real windows run only with `DEMIGLASS_TEST_WINDOWS=1`.
 - macOS: Cocoa via purego, last.
 
@@ -42,14 +42,15 @@ Borderless/title-bar hit-test, min size, maximise/restore, icon, file drop and D
 3. Windows backend. Done (`ui/backend_win32.go`).
 4. X11 backend. Done (`ui/backend_x11.go`, using the pure-Go `github.com/jezek/xgb`).
 5. Native backends are the only backends. Done.
+6. Wayland backend beside X11, selected at start. Done (`ui/backend_wayland.go`).
 
 ## Selecting a backend (as built)
 
-- One backend per platform, chosen at build time: Win32 on Windows, X11 on Linux. No cgo, no tags, no environment switches.
+- Windows has one backend (Win32). Linux has two, both always built in; the choice is made at start: Wayland if `WAYLAND_DISPLAY` is set and its socket opens, else X11, or forced with `DEMIGLASS_BACKEND=wayland|x11`. No cgo, no build tags.
 - The real code differs from the sketch above: `ui/backend.go` splits it into a `driver` (window, events) and a `painter` (draw calls); native drivers always use the software painter.
 
 ## Known gaps
 
 - Win32: no key-ups on focus loss. Borderless shadow and rounded corners on Windows 11 not yet requested from DWM.
 - X11: no input method (dead keys and compose give no text), no MIT-SHM, clipboard lost when the window closes, no live-resize frame, fixed double-click time.
-- Both: no horizontal wheel, no cursor shapes, one window per app.
+- All: no horizontal wheel on X11 and Wayland, one window per app.
