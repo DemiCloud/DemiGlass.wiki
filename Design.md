@@ -92,6 +92,10 @@ type View interface {
 
 `Tabs{Titles, Selected, OnChange}`: `Draw(c, r)` paints a 30px strip and returns the rest of `r` for the page, which the app draws itself. Click selects; Ctrl+Tab / Ctrl+Shift+Tab (or Ctrl+PgDn/PgUp) cycle from anywhere; Left/Right/Home/End work once a tab was clicked. Tabs that don't fit share the width and ellipsize their titles.
 
+### Combo
+
+`Combo{Items, Selected, Placeholder, Disabled, OnChange}`: `Draw(c, x, y, w)` paints a ControlH-tall box; a click, or Enter/Space/F4/Alt+Down once focused, opens the list (the existing popup). Up/Down/Home/End change the item without opening. `Selected` is -1 for no choice.
+
 Apps own their data; the toolkit draws and routes input. Not yet there: tree, split panes, number input, dropdown widget (use `OpenPopup`), per-metric theming beyond `ControlH`.
 
 ## Look and menu behaviour (reference: doszer)
