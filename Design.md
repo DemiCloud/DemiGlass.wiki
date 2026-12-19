@@ -84,6 +84,7 @@ doszer's GUI is the reference look: dark, flat, rounded cards, a status bar, and
 - While one menu is open, hovering another label on the bar switches to it, with no click needed.
 - An open submenu keeps its parent menu open while the pointer is on the child.
 - F10 or a tap of Alt opens the first menu. Left and Right move between menus.
+- Mnemonics: `&` in a `Menu` or `MenuItem` label marks the hotkey (`&File`); `&&` is a literal `&`. Alt+letter opens the bar menu. In an open menu a bare letter picks the item: a lone match runs (or opens its submenu), several matches cycle, disabled items are skipped. The bar underlines hotkeys only while Alt is held or a menu is open; popups always do. Plain dropdown lists (`OpenPopup`) do not parse `&`.
 
 ## net-scope needs (from screenshots, 2026-12-18)
 
