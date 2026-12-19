@@ -97,13 +97,13 @@ net-scope is table-heavy and light-themed. It need not look like native Win32 or
 
 ## User settings and themes (planned, 2026-12-18)
 
-Every DemiGlass app takes the same GUI settings from a `[gui]` section of its own TOML config, so users learn them once. Nothing is released yet, so names may still change freely.
+Every DemiGlass app (doszer, net-scope, AproPoEs so far) takes the same GUI settings from a `[gui]` section of its own TOML config, so users learn them once. Nothing is released yet, so names may still change freely.
 
 - Layers: DemiGlass defaults, then the app's defaults, then the user's `[gui]`. Missing keys keep their default. Unknown keys and bad values warn and fall back; they never stop the app.
-- First keys: `theme` (`dark`, `light`, later `system`, or a theme name or file), colour overrides as hex (`[gui.colors]`), `scale`, `font`, `rounded`, `backend` (`native` or `sdl`), `soft`.
+- First keys: `theme` (`dark`, `light`, later `system`), colour overrides as hex (`[gui.colors]`), `scale`, `font`, `rounded`, `backend` (`native` or `sdl`), `soft`.
 - The app decides structure (its own title bar, layout); settings are only look and accessibility.
-- Themes are TOML files holding colours (and later metrics), so people can publish and share them. A theme can name another as its base and override some colours.
-- Loading theme files means DemiGlass reads TOML itself: one pure-Go dependency, still a single static binary. With that, a shared per-user settings file (user config folder) applied to all apps, under each app's `[gui]`, comes cheaply.
+- Sharing a theme is copying and pasting a `[gui]` block (with its `[gui.colors]`) between configs. No theme files, no shared settings file for now, so DemiGlass reads no TOML: apps decode `[gui]` into `ui.Settings` (toml-tagged) with their own parser.
+- Colour names become a public contract once people share themes: before that, move app-specific colours (doszer's DOS/Shell/OS) out of `Theme` and name the rest by purpose.
 - Order: light theme (net-scope needs it), then `ui.Settings` and theme files, then AproPoEs moves its `[gui] soft` to the shared keys.
 
 ## Extraction plan
