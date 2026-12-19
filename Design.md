@@ -148,7 +148,7 @@ Step 2 is done here as a first cut (`ui/` exports App, View, Canvas, Theme, Fiel
 
 ## Keyboard focus
 
-Tab / Shift+Tab walk the stops registered each frame (buttons, checkboxes, fields; only the topmost layer registers), wrapping. Enter or Space presses a focused button or checkbox; Esc drops the focus; a click clears it. A focused button or checkbox gets a 2px Accent ring. Combo, Tabs and Table keep their own focus and are not yet in the Tab order.
+Tab / Shift+Tab walk the stops registered each frame (buttons, checkboxes, fields; only the topmost layer registers), wrapping. Enter or Space presses a focused button or checkbox; Esc drops the focus; a click clears it. A focused button or checkbox gets a 2px Accent ring. Combo, Tabs and Table are stops too (a stop with no action leaves Enter and the arrow keys to the widget).
 
 ## Versioning
 
