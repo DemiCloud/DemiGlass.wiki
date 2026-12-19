@@ -42,7 +42,7 @@ Required by net-scope's Win32 GUI (surveyed from `cmd/gui-win`, ~14k lines):
 
 Required by doszer (when migrated): its existing `internal/gui` is the superset; the toolkit absorbs the generic parts and doszer keeps menus, library and dashboard code.
 
-Likely gaps in the current seed: table, tree, split pane, tabs, dropdown, scroll container with layout, menu bar, dialog framework, progress bar, charts (for dashboards), keyboard navigation, IME/text input beyond SDL text events.
+Likely gaps in the current seed: tree, split pane, tabs, dropdown, scroll container with layout, menu bar, dialog framework, progress bar, charts (for dashboards), keyboard navigation, IME/text input beyond SDL text events.
 
 ## Public API (first cut, will change)
 
@@ -101,7 +101,7 @@ net-scope is table-heavy and light-themed. It need not look like native Win32 or
 Every DemiGlass app (doszer, net-scope, AproPoEs so far) takes the same GUI settings from a `[gui]` section of its own TOML config, so users learn them once. Nothing is released yet, so names may still change freely.
 
 - Layers: DemiGlass defaults, then the app's defaults, then the user's `[gui]`. Missing keys keep their default. Unknown keys and bad values warn and fall back; they never stop the app.
-- First keys: `theme` (`dark`, `light`, `system`; empty is `system`), colour overrides as hex (`[gui.colors]`), `scale`, `font`, `rounded`, `backend` (`native` or `sdl`), `soft`.
+- First keys: `theme` (`dark`, `light`, `system`; empty is `system`), colour overrides as hex (`[gui.colors]`), `scale`, `font`, `rounded`, `soft`.
 - The app decides structure (its own title bar, layout); settings are only look and accessibility.
 - Sharing a theme is copying and pasting a `[gui]` block (with its `[gui.colors]`) between configs. No theme files, no shared settings file for now, so DemiGlass reads no TOML: apps decode `[gui]` into `ui.Settings` (toml-tagged) with their own parser.
 - Colour names become a public contract once people share themes: before that, move app-specific colours (doszer's DOS/Shell/OS) out of `Theme` and name the rest by purpose.
