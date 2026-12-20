@@ -186,7 +186,7 @@ Binding is optional: a widget keeps its own `Text`, `On`, `Value` or `Selected`,
 
 ## Native file dialogs
 
-`App.OpenFile` and `App.SaveFile` (`FileDialog`, `FileFilter`) run the OS dialog off the UI thread and call back on it. Windows uses `GetOpenFileName`/`GetSaveFileName`. Linux asks the XDG desktop portal's `FileChooser` over D-Bus first (`ui/shell_portal_linux.go`; works on Wayland and X11, and in a sandbox), then falls back to zenity or kdialog; a portal that is missing or cannot show the dialog falls through, a cancel does not. The portal call passes no parent window yet, so the dialog is not attached to the app's window. macOS has no file dialog yet.
+`App.OpenFile` and `App.SaveFile` (`FileDialog`, `FileFilter`) run the OS dialog off the UI thread and call back on it. Windows uses `GetOpenFileName`/`GetSaveFileName`. Linux asks the XDG desktop portal's `FileChooser` over D-Bus first (`ui/shell_portal_linux.go`; works on Wayland and X11, and in a sandbox), then falls back to zenity or kdialog; a portal that is missing or cannot show the dialog falls through, a cancel does not. The portal call passes no parent window yet, so the dialog is not attached to the app's window. On macOS `NSOpenPanel`/`NSSavePanel` (purego, `ui/shell_darwin.go`) run modally on the UI thread, since AppKit wants the main thread; the panels take one extension list, so the filters are merged. `Open` uses `open` and `RunInTerminal` drives Terminal through `osascript`. All three are untested, only cross-compiled.
 
 ## Text editing core
 
