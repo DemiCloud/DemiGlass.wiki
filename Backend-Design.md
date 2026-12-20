@@ -4,7 +4,7 @@ Status: Windows (Win32) and Linux (Wayland and X11) are implemented and build to
 
 Goal: single static binary, no cgo, no companion libraries.
 
-Accessibility: widgets record a semantic tree each frame (`ui/A11Y_DESIGN.md`); the Win32 backend serves it through UI Automation. AT-SPI and NSAccessibility are not done.
+Accessibility: widgets record a semantic tree each frame (`ui/A11Y_DESIGN.md`); the Win32 backend serves it through MSAA (NVDA works; UI Automation is opt-in with `DEMIGLASS_A11Y=uia`). AT-SPI and NSAccessibility are not done.
 
 ## Shape
 
