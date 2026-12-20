@@ -81,7 +81,7 @@ type View interface {
 - Filter: `SetFilter(s)` keeps rows where any shown cell contains `s`. `Shown()` counts them; `ShownRows()` gives their data row indices in display order (a copy).
 - Selection: click, Ctrl+click, Shift+click and drag, plus Up, Down, PageUp, PageDown, Home, End (Shift extends), Ctrl+A, Esc. `Selected()`, `Select(rows...)`, `SelectAll()`, `Cursor()`, `ScrollTo(row)`. Rows are data indexes. Set `Key(row)` to a stable identity and the selection and cursor follow their rows through `Refresh` when rows are added, removed or reordered.
 - Columns: drag a header to reorder, drag its right edge (a hitbox about 8 px wide) to resize, double-click the edge to fit the widest cell, right-click a header to show or hide columns. The pointer becomes a left-right arrow over an edge. `Layout()` and `SetLayout(s)` save and restore order, widths, visibility and sort as one string; `ColumnOrder`, `SetColumnOrder` do the order alone.
-- Copy: Ctrl+C or `TSV()`, `CSV()`: the selected rows (the cursor row if none), shown columns only.
+- Copy: Ctrl+C copies the selected rows (the cursor row if none), shown columns only. `TSV(header)` and `CSV(header)` return every shown row as text, led by the column titles when `header` is true.
 - `OnOpen(row)` is a double click or Enter, `OnMenu(row)` returns the context menu items (-1 for empty space).
 
 ### Cursor
