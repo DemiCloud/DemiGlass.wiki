@@ -198,3 +198,14 @@ The 2px accent focus ring on Radio, Switch and Slider is drawn only when the con
 - `Label{Text, Bold, Muted, Wrap}.Draw(c, x, y, w)` returns its height.
 - `Canvas.Tooltip(r, text)`: shown after 500ms of rest over r; move, click or key dismisses it.
 - Field and TextArea: triple-click selects the whole text (Field) or line (TextArea). Dragging a selection past the top or bottom of a TextArea scrolls it.
+
+## Layout: widgets report, containers negotiate
+
+Widgets only report what they need: `Measure(c *Canvas) (w, h Span)` (`ui/measure.go`). A `Span` is `{Min, Pref, Max}` in pixels; `Max == 0` means no limit. A widget knows nothing about its parent. One solver in `ui/layout.go` shares the space, so every container reads the numbers the same way.
+
+- Tracks: `Fixed(n)` never shrinks; `Flex(w)` takes leftover space by weight; `Pref(n)` takes its size but shrinks when space is short; `Content(span)` is `Pref` with a measured span. `.Min(n)` and `.Max(n)` clamp any track.
+- Order: Fixed tracks first, then Pref and Content tracks at their preferred size, then Flex tracks at their minimum. If the total is too big, Pref and Content tracks shrink toward their Min in proportion. Otherwise the leftover goes to Flex tracks by weight, up to their Max, with cumulative rounding so sizes add up.
+- Containers: `Down`, `Across`, `Grid`, and `Stack` (`Put`, `Skip`).
+- Sizes come from `Metrics`, not literals: `ButtonMinW`, `FieldMinW`, `FieldPad`, `DropW`, `SpinW`, `GlyphW`, `RadioSize` (`TestNoNewPxLiterals` keeps new `px(n)` literals out). A button never gets narrower than `ButtonMinW`; a field can shrink to `FieldMinW`; a wrapped `Label` shrinks to its longest word and grows taller (`HeightAt`).
+- Dialogs and popups never exceed the window. A dialog's button row that is too wide gives each button an equal share and ellipsizes the labels; titles and popup item labels are ellipsized.
+- Acceptance test: the gallery's date picker stays fully visible at 225% text size with no per-app geometry (`examples/gallery/textscale_test.go`, using `Sim.SetTextScale`).
