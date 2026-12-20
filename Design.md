@@ -180,6 +180,10 @@ Binding is optional: a widget keeps its own `Text`, `On`, `Value` or `Selected`,
 
 `Canvas.ID(id)` optionally names the next widget drawn. It lands in `Node.ID`, which `Sim.FindID` searches and the UIA provider reports as AutomationId (otherwise a position-based `dgN`). Nothing requires it. Focus never dangles: if the focused Field or TextArea is not drawn in a frame, it is dropped at the end of that frame. A modal saves the page's text focus and keyboard-focused control and gives both back when it closes.
 
+## App internals
+
+`App` is being split by responsibility into unexported types it embeds, so call sites stay short. `focusState` (`ui/focus.go`) owns text focus, the keyboard-focused control, Tab stops and the per-frame check that drops focus from a field that left the tree; modals save and restore it as a unit. `selectState` (`ui/selectable.go`) owns mouse text selection and the selectable lines drawn this frame; `a11yState` already owned the accessibility tree. Still on `App`: pointer position and hit regions, IME composition, popups, modals, toasts and the status message. The target shape is App for lifecycle and coordination with input, rendering, accessibility and window management behind it; none of it is public API.
+
 ## Text editing core
 
 `ui/textedit.go` holds the helpers Field and TextArea share. The caret is a byte offset, but it only ever rests on a grapheme-cluster boundary (`nextStop`, `prevStop`, via `rivo/uniseg`), so Backspace removes a whole emoji with its skin tone or a letter with its accent. `prevWord` and `nextWord` classify runes as space, word or punctuation and drive Ctrl+Left, Ctrl+Right, Ctrl+Backspace and Ctrl+Delete. `cleanPaste` and `cleanLine` normalise CRLF and CR to LF and drop control characters and invalid UTF-8; a Field also drops newlines and tabs, a TextArea turns tabs into four spaces. Undo goes through an `editor` interface (`ui/undo.go`), so both widgets use the same `edit`, `typed` and `undoRedo`.
