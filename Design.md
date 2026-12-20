@@ -176,6 +176,10 @@ Binding is optional: a widget keeps its own `Text`, `On`, `Value` or `Selected`,
 
 `ListModel[K, T]` (`ui/listmodel.go`) is `Len`, `Key(i)`, `At(i)` and `Subscribe`. Changes are `Inserted`, `Removed`, `Updated` or `Reset`, each naming a row by key and never by index, and they arrive in one batch per frame. `Rows` is the standard one: `Upsert`, `Remove`, `Reset`, safe from any goroutine; views read a copy taken when the batch is delivered, so a frame never sees a half-changed list. `BindList` and `BindTable` keep the chosen rows chosen by key while others come and go (a removed row leaves nothing chosen). There is no batch API; coalescing does that job.
 
+## Identity and focus
+
+`Canvas.ID(id)` optionally names the next widget drawn. It lands in `Node.ID`, which `Sim.FindID` searches and the UIA provider reports as AutomationId (otherwise a position-based `dgN`). Nothing requires it. Focus never dangles: if the focused Field or TextArea is not drawn in a frame, it is dropped at the end of that frame. A modal saves the page's text focus and keyboard-focused control and gives both back when it closes.
+
 ## Text editing core
 
 `ui/textedit.go` holds the helpers Field and TextArea share. The caret is a byte offset, but it only ever rests on a grapheme-cluster boundary (`nextStop`, `prevStop`, via `rivo/uniseg`), so Backspace removes a whole emoji with its skin tone or a letter with its accent. `prevWord` and `nextWord` classify runes as space, word or punctuation and drive Ctrl+Left, Ctrl+Right, Ctrl+Backspace and Ctrl+Delete. `cleanPaste` and `cleanLine` normalise CRLF and CR to LF and drop control characters and invalid UTF-8; a Field also drops newlines and tabs, a TextArea turns tabs into four spaces. Undo goes through an `editor` interface (`ui/undo.go`), so both widgets use the same `edit`, `typed` and `undoRedo`.
