@@ -170,6 +170,12 @@ GroupBox is a titled frame; Draw returns the inner rect. ScrollView clips and sc
 
 Separator is a 1px rule. Link is accent text, underlined on hover (CursorHand), a Tab stop. Expander is a disclosure header (reuses the Tree triangle); the caller draws the body only when Open. Canvas.ContextMenu(r, items) opens the normal popup menu on a right click inside r; call it before drawing the content in r. Spin accepts typed numbers: click the text or type digits, Enter commits (clamped), Esc cancels. Shell demo: Tabs page, Overview tab.
 
+## Text editing core
+
+`ui/textedit.go` holds the helpers Field and TextArea share. The caret is a byte offset, but it only ever rests on a grapheme-cluster boundary (`nextStop`, `prevStop`, via `rivo/uniseg`), so Backspace removes a whole emoji with its skin tone or a letter with its accent. `prevWord` and `nextWord` classify runes as space, word or punctuation and drive Ctrl+Left, Ctrl+Right, Ctrl+Backspace and Ctrl+Delete. `cleanPaste` and `cleanLine` normalise CRLF and CR to LF and drop control characters and invalid UTF-8; a Field also drops newlines and tabs, a TextArea turns tabs into four spaces. Undo goes through an `editor` interface (`ui/undo.go`), so both widgets use the same `edit`, `typed` and `undoRedo`.
+
+`Field.Password` draws one bullet per grapheme and measures caret, selection and hit-testing on the bullets. Copy and cut do nothing (and are greyed in the edit menu), word keys jump to the ends, a double click selects everything, and the accessibility value is the bullets. Bidirectional text is deferred.
+
 ## Undo, SelectableText, edit menu
 
 Field and TextArea keep an undo and redo history (`ui/undo.go`, 200 steps). Ctrl+Z undoes; Ctrl+Y or Ctrl+Shift+Z redoes. A run of typing, or of deleting, with the caret where the last edit left it is one step; a space starts a new typing step, and paste, cut or an edit that replaces a selection is its own step. If the app assigns `Text` itself, the history no longer matches and is dropped.
