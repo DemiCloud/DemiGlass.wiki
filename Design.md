@@ -178,7 +178,7 @@ Binding is optional: a widget keeps its own `Text`, `On`, `Value` or `Selected`,
 
 ## Identity and focus
 
-`Canvas.ID(id)` optionally names the next widget drawn. It lands in `Node.ID`, which `Sim.FindID` searches and the UIA provider reports as AutomationId (otherwise a position-based `dgN`). Nothing requires it. Focus never dangles: if the focused Field or TextArea is not drawn in a frame, it is dropped at the end of that frame. A modal saves the page's text focus and keyboard-focused control and gives both back when it closes.
+`Canvas.ID(id)` optionally names the next widget drawn. It lands in `Node.ID`, which `Sim.FindID` searches and the UIA provider reports as AutomationId (otherwise a position-based `dgN`). Nothing requires it. `Canvas.Label(name)` likewise sets the accessible name of the next widget, so repeated buttons (a "Delete" on every row) read as "Delete Alice" and "Delete Bob". Focus never dangles: if the focused Field or TextArea is not drawn in a frame, it is dropped at the end of that frame. A modal saves the page's text focus and keyboard-focused control and gives both back when it closes.
 
 ## App internals
 
