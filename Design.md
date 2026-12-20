@@ -4,7 +4,7 @@ Status: **unstable**. Nothing here is a compatibility promise before v1.0. Renam
 
 ## Goals
 
-- One static Go binary per app. No cgo, no companion libraries; native Win32, Wayland and X11 backends (plus an untested Cocoa backend for macOS).
+- One static Go binary per app. No cgo, no companion libraries; native Win32, Wayland and X11 backends (plus an experimental Cocoa backend for macOS that runs but needs work).
 - Software-drawn widgets, Go fonts (`golang.org/x/image`), identical look on Windows, Linux and Steam Deck.
 - Immediate-style drawing with retained app state: apps own their data, the toolkit draws and routes input.
 - Shared by AproPoEs (first), net-scope (port of its Win32 GUI), doszer (last).
