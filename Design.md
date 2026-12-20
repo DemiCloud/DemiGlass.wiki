@@ -58,14 +58,14 @@ type View interface {
 ```
 
 - `App`: `New`, `AddPage`, `Run`, `Post(fn)` (runs `fn` on the UI goroutine, wakes the loop), `Quit`, `SetTheme`.
-- `Canvas` (immediate-mode, valid inside `Draw`): `Fill`, `Round`, `Outline`, `Text`, `MonoText`, `TextWidth`, `LineHeight`, `Wrap`, `Ellipsize`, `Button`, `Checkbox`, `Field`, `TextArea`, `Focus`, `Scrollbar`, `Tooltip`, `OpenMenu`, `OpenPopup`, `Say`, `OnClick`, `Hovered`, `PushClip`, `PopClip`, `SelText`, `Px`, `Mouse`, `Theme`.
+- `Canvas` (immediate-mode, valid inside `Draw`): `Fill`, `Round`, `Outline`, `Text`, `MonoText`, `TextWidth`, `LineHeight`, `Wrap`, `Ellipsize`, `Button`, `Checkbox`, `Field`, `TextArea`, `Focus`, `Scrollbar`, `Tooltip`, `OpenMenu`, `OpenPopup`, `Say`, `OnClick`, `Hovered`, `PushClip`, `PopClip`, `SelText`, `Px`, `Cols`, `Rows`, `Cells`, `RowHeight`, `Mouse`, `Theme`. `Cols(px, cols)` and `Rows(px, rows)` give a size in pixels in a window and in whole character cells in a terminal; `Cells()` says which.
 - `Field` (single line: `Text`, `Placeholder`, `OnEnter`, `OnChange`, `Nav`, `Set`) and `TextArea` (`NewTextArea`, `Set`, `Text`, `Insert`) hold their own state.
 - `Theme` is a struct of `RGBA` colours plus `ControlH`; `DefaultTheme()` is the dark palette.
 - `Rect`, `Size`, `RGBA`, `Event`, `EventKind`, `Key*` scancodes, `Button*` styles.
 
 ### Shell, loop, modals, menus (additive)
 
-- `Config`: `Root` (one View owns the window; no pages, toolbar or status bar), `Borderless`, `HitTest(x, y int32) int` (device pixels; returns `HitNormal`, `HitDrag` or `HitResize*`), `Icon`, `MinSize`, `Hidden`, `Maximized`, `Scale`, `Log`, `Settings`.
+- `Config`: `Root` (one View owns the window; no pages, toolbar or status bar), `Borderless`, `HitTest(x, y int32) int` (device pixels; returns `HitNormal`, `HitDrag` or `HitResize*`), `Icon`, `MinSize`, `Hidden`, `Maximized`, `Scale`, `Log`, `Settings`, `MenuKey` (the key that opens the menu bar; default F10).
 - `App`: `Show`, `Raise`, `SetTitle`, `Maximized`, `Maximize`, `Restore`, `Minimize`, `WindowHandle`, `Scale`, `Invalidate`, `Every(d, fn) (stop)`, `Clipboard`, `SetClipboard`, `PushModal`, `PopModal`.
 - Events: `EventKeyUp`, `EventDropFile` (path in `Text`); `Event.Alt`, `Event.Repeat`; `KeyF10`, `KeyLAlt`, `KeyRAlt`.
 - Modals: a stack; only the top one gets input, the ones below are drawn dimmed (`Theme.Backdrop`). Esc closes the top unless its `Event` handles it; focus returns on close; an optional `Closed()` method on the View is called. `Dialog{Title, Body, BodySize, Left, Right}` with `DialogButton{Label, Do, Default, Cancel, Keep}`: Enter presses the default button, Esc the cancel one.
