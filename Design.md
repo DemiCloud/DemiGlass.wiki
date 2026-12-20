@@ -65,7 +65,7 @@ type View interface {
 
 ### Shell, loop, modals, menus (additive)
 
-- `Config`: `Root` (one View owns the window; no pages, toolbar or status bar), `Borderless`, `HitTest(x, y int32) int` (device pixels; returns `HitNormal`, `HitDrag` or `HitResize*`), `Icon`, `MinSize`, `Hidden`, `Maximized`, `Scale`, `Log`, `Settings`, `MenuKey` (the key that opens the menu bar; default F10).
+- `Config`: `Root` (one View owns the window; no pages, toolbar or status bar), `Borderless`, `HitTest(x, y int32) int` (device pixels; returns `HitNormal`, `HitDrag` or `HitResize*`), `Icon`, `MinSize`, `Hidden`, `OnShow` (once, after the first frame; `App.Focus` works there), `Maximized`, `Scale`, `Log`, `Settings`, `MenuKey` (the key that opens the menu bar; default F10).
 - `App`: `Show`, `Raise`, `SetTitle`, `Maximized`, `Maximize`, `Restore`, `Minimize`, `WindowHandle`, `Scale`, `Invalidate`, `Every(d, fn) (stop)`, `Clipboard`, `SetClipboard`, `PushModal`, `PopModal`.
 - Events: `EventKeyUp`, `EventDropFile` (path in `Text`); `Event.Alt`, `Event.Repeat`; `KeyF10`, `KeyLAlt`, `KeyRAlt`.
 - Modals: a stack; only the top one gets input, the ones below are drawn dimmed (`Theme.Backdrop`). Esc closes the top unless its `Event` handles it; focus returns on close; an optional `Closed()` method on the View is called. `Dialog{Title, Body, BodySize, Left, Right}` with `DialogButton{Label, Do, Default, Cancel, Keep}`: Enter presses the default button, Esc the cancel one.
@@ -78,7 +78,7 @@ type View interface {
 `Table{Columns, Len, Cell, Less, Key, OnSelect, OnOpen, OnMenu, NoStripes, Placeholder}`, drawn with `t.Draw(c, rect)` and fed events with `t.Event(e)` from the owning View. The app owns the data: `Len` and `Cell(row, col)` are asked for what is on screen, so only visible rows cost anything (50,000 rows sort and filter in about a quarter of a second). `Column{Title, Width, Align, Hidden, NoSort}`; `Width` is in logical pixels.
 
 - Sort: a header click cycles ascending, descending, neutral (data order, no arrow). Numbers compare as numbers, text without case, or set `Less`. Every sortable column reserves the arrow's room, so labels never move. `SortBy(col, desc)` (-1 for neutral), `SortState()`.
-- Filter: `SetFilter(s)` keeps rows where any shown cell contains `s`. `Shown()` counts them.
+- Filter: `SetFilter(s)` keeps rows where any shown cell contains `s`. `Shown()` counts them; `ShownRows()` gives their data row indices in display order (a copy).
 - Selection: click, Ctrl+click, Shift+click and drag, plus Up, Down, PageUp, PageDown, Home, End (Shift extends), Ctrl+A, Esc. `Selected()`, `Select(rows...)`, `SelectAll()`, `Cursor()`, `ScrollTo(row)`. Rows are data indexes. Set `Key(row)` to a stable identity and the selection and cursor follow their rows through `Refresh` when rows are added, removed or reordered.
 - Columns: drag a header to reorder, drag its right edge (a hitbox about 8 px wide) to resize, double-click the edge to fit the widest cell, right-click a header to show or hide columns. The pointer becomes a left-right arrow over an edge. `Layout()` and `SetLayout(s)` save and restore order, widths, visibility and sort as one string; `ColumnOrder`, `SetColumnOrder` do the order alone.
 - Copy: Ctrl+C or `TSV()`, `CSV()`: the selected rows (the cursor row if none), shown columns only.
