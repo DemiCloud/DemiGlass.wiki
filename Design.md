@@ -98,7 +98,7 @@ type View interface {
 
 ### StatusBar
 
-`StatusBar{Sections []StatusSection}`; a section has `Text`, `Width` (0 shares the leftover), `Align`, `OnClick` (makes it a button), `Tip`. The app reserves `Height(c)` at the bottom and calls `Draw(c, r)` there. A `Say` message replaces the first section until the next one. (`Canvas.Status` only feeds the old page-mode bar, not a Root app.)
+`StatusBar{Sections []StatusSection}`; a section has `Text`, `Width` (0 shares the leftover), `Align`, `OnClick` (makes it a button), `Tip`, `Live` (a screen reader speaks each change via `App.Announce`). The app reserves `Height(c)` at the bottom and calls `Draw(c, r)` there. A `Say` message replaces the first section until the next one. (`Canvas.Status` only feeds the old page-mode bar, not a Root app.)
 
 Apps own their data; the toolkit draws and routes input. Not yet there: tree, split panes, number input, dropdown widget (use `OpenPopup`), per-metric theming beyond `ControlH`.
 
