@@ -8,6 +8,7 @@ Where DemiGlass stands against what a long-term dependency needs. Pre-1.0: order
 | Layout | Widgets take explicit `Rect`s. `Across`, `Down`, `Grid`, `Inset` split a rect into tracks (`Fixed`, `Flex`). | Min/max sizes and content-sized tracks; migrate the gallery example. |
 | Threading | One UI goroutine; other goroutines use `Post` and `Every`. | Document the rule; detect off-thread calls in tests. |
 | Accessibility | Windows: MSAA provider (buttons, checkboxes, fields, text; focus events); NVDA announces focus changes. UI Automation provider is opt-in (`DEMIGLASS_A11Y=uia`); focus events from it do not reach NVDA yet. Narrator untested. | Test with Narrator and JAWS; more widgets (tabs, lists, tables, menus); AT-SPI over D-Bus (Linux, pure Go); NSAccessibility (macOS). |
+| Input methods | Windows: inline preedit in fields, text areas and editable combos; candidate list at the caret; IME off outside text widgets. | Wayland text-input-v3, X11 XIM, macOS NSTextInputClient; reconversion. |
 | Testing | `Sim` for widgets; backend tests against a fake Wayland compositor; real-window tests opt in (`DEMIGLASS_TEST_WINDOWS=1`). | CI on Linux (Xvfb) and Windows; screenshot checks; macOS runner with its backend. |
 | Developer experience | Small apps are quick; the gallery example is the reference. | Let Doszer and AproPoEs drive the list; document each widget. |
 | Wayland | Server-side frame, resize band, clipboard (text), file drop, fractional scale, dead keys. | Client-drawn frame for GNOME, horizontal wheel, fullscreen, non-text clipboard. |
