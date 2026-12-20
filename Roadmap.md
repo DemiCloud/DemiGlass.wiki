@@ -7,7 +7,7 @@ Where DemiGlass stands against what a long-term dependency needs. Pre-1.0: order
 | Rendering | Immediate-mode canvas, software painter. Redraws only when dirty (input, timer, `Post`), but repaints the whole window. | Present only the damaged rectangle (Wayland, X11, Win32); skip clean widgets. |
 | Layout | Widgets take explicit `Rect`s. `Across`, `Down`, `Grid`, `Inset` split a rect into tracks (`Fixed`, `Flex`). | Min/max sizes and content-sized tracks; migrate the gallery example. |
 | Threading | One UI goroutine; other goroutines use `Post` and `Every`. | Document the rule; detect off-thread calls in tests. |
-| Accessibility | None: the window is one surface to the OS. | Widget tree, then UI Automation (Windows) and AT-SPI over D-Bus (Linux, pure Go). |
+| Accessibility | Windows: UI Automation provider (buttons, checkboxes, fields, text; focus events). Untested with a screen reader. | Test with Narrator and NVDA; more widgets (tabs, lists, tables, menus); AT-SPI over D-Bus (Linux, pure Go); NSAccessibility (macOS). |
 | Testing | `Sim` for widgets; backend tests against a fake Wayland compositor; real-window tests opt in (`DEMIGLASS_TEST_WINDOWS=1`). | CI on Linux (Xvfb) and Windows; screenshot checks; macOS runner with its backend. |
 | Developer experience | Small apps are quick; the gallery example is the reference. | Let Doszer and AproPoEs drive the list; document each widget. |
 | Wayland | Server-side frame, resize band, clipboard (text), file drop, fractional scale, dead keys. | Client-drawn frame for GNOME, horizontal wheel, fullscreen, non-text clipboard. |

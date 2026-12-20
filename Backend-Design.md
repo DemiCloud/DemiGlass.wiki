@@ -4,7 +4,7 @@ Status: Windows (Win32) and Linux (Wayland and X11) are implemented and build to
 
 Goal: single static binary, no cgo, no companion libraries.
 
-Not covered: accessibility (UIA / AT-SPI / NSAccessibility). Self-drawn widgets must publish their own tree, which is separate later work.
+Accessibility: widgets record a semantic tree each frame (`ui/A11Y_DESIGN.md`); the Win32 backend serves it through UI Automation. AT-SPI and NSAccessibility are not done.
 
 ## Shape
 
