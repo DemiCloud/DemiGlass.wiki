@@ -22,7 +22,7 @@ Opt-in: build with `-tags tui` (adds tcell; default builds do not link it). Then
 - Bracketed paste arrives as one `EventText`, so it never triggers shortcuts or Enter.
 - F10, or `Config.MenuKey`, opens the menu bar's first menu (some terminals keep F10).
 - Ctrl+Z suspends the program like a shell job and redraws on `fg`. In a focused text field or text area it stays undo. Unix only.
-- Mouse and the clipboard (OSC 52) work where the terminal supports them.
+- Mouse and the clipboard (OSC 52) work where the terminal supports them. Ctrl+click toggles a table row; Alt+click extends the selection like Shift+click, which most terminals keep for their own text selection.
 
 ## Exit
 
