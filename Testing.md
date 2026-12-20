@@ -14,6 +14,7 @@ s.Move(x, y); s.Key(sc, "ctrl"); s.Type("text")
 ```
 
 - `Find`/`Has`/`ClickText`/`Hover` match the topmost text equal to the argument, else containing it. A missing text returns an error that lists what is on screen.
+- The accessibility tree is there too: `s.Nodes()`, `s.FindNode(ui.RoleButton, "Save")`, `s.Invoke(ui.RoleCheckBox, "Dark")` (what a screen reader's activate does) and `s.Tree()` (one line per node). Find controls by role and name rather than by position.
 - `Sim.App()` is the real App, for anything else (for example `Sim.App().cursor`, the pointer shape the page asked for).
 - Table tests live in `ui/table_test.go`: sorting, filtering, keys, layout, the resize hitbox and cursor, and 50,000 rows against a time limit.
 - Frames run synchronously on the caller's goroutine; `Post` calls run on each frame.
