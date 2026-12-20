@@ -1,4 +1,4 @@
-# Terminal backend (experimental)
+# Terminal backend
 
 The same widget tree runs in a terminal. It draws on a grid of cells (8x16 layout pixels each) with tcell; one-row controls, no rounded corners, truecolor.
 
