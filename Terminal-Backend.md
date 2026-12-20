@@ -1,0 +1,29 @@
+# Terminal backend (experimental)
+
+The same widget tree runs in a terminal. It draws on a grid of cells (8x16 layout pixels each) with tcell; one-row controls, no rounded corners, truecolor.
+
+## Build and run
+
+Opt-in: build with `-tags tui` (adds tcell; default builds do not link it). Then set `DEMIGLASS_BACKEND=tui`, or run on Linux with neither `WAYLAND_DISPLAY` nor `DISPLAY` set. Without the tag the variable prints a one-line note and the platform backend is used.
+
+    go build -tags tui ./examples/gallery && DEMIGLASS_BACKEND=tui ./gallery
+
+## Glyphs
+
+`DEMIGLASS_GLYPHS` picks the glyph set: unset is plain Unicode; `extended` adds rounded switches and progress bars and round knobs (needs a terminal font with those glyphs; one place to get them is Nerd Fonts); `ascii` forces ASCII stand-ins. ASCII is automatic on the Linux console, dumb terminals (`TERM=linux|dumb|vt100|vt102|vt220`) and non-UTF-8 character sets.
+
+## Layout in cells
+
+`Canvas.Cells()` tells a view it is on a grid. `Canvas.Cols(px, cols)` and `Canvas.Rows(px, rows)` give the pixel size in a window and a whole number of cells in a terminal, so one tree lays out in both.
+
+## Input
+
+- Keyboard protocols (kitty, modifyOtherKeys, win32 input) are enabled by tcell; modified keys arrive as key events with modifiers.
+- Bracketed paste arrives as one `EventText`, so it never triggers shortcuts or Enter.
+- F10, or `Config.MenuKey`, opens the menu bar's first menu (some terminals keep F10).
+- Ctrl+Z suspends the program like a shell job and redraws on `fg`. In a focused text field or text area it stays undo. Unix only.
+- Mouse and the clipboard (OSC 52) work where the terminal supports them.
+
+## Exit
+
+Run owns the alternate screen. Closing the window, SIGTERM and SIGHUP all restore the terminal.
