@@ -46,7 +46,7 @@ Borderless/title-bar hit-test, min size, maximise/restore, icon, file drop and D
 
 ## Selecting a backend (as built)
 
-- Windows has one backend (Win32). Linux has two, both always built in; the choice is made at start: Wayland if `WAYLAND_DISPLAY` is set and its socket opens, else X11, or forced with `DEMIGLASS_BACKEND=wayland|x11`. No cgo, no build tags.
+- Windows has one backend (Win32). Linux has two, both always built in; the choice is made at start: Wayland if `WAYLAND_DISPLAY` is set and its socket opens, else X11, or forced with `DEMIGLASS_BACKEND=wayland|x11`. No cgo. The terminal backend is opt-in: build with `-tags tui` (it adds tcell); default builds leave it out.
 - The real code differs from the sketch above: `ui/backend.go` splits it into a `driver` (window, events) and a `painter` (draw calls); native drivers always use the software painter.
 
 ## Known gaps
