@@ -247,3 +247,8 @@ One API for drags inside the window and files from the file manager.
 - Feedback is drawn by the toolkit: every target that takes the drag gets a faint accent wash, the one under the pointer a stronger one, an outline and its `hint`; a label chip follows the pointer for drags inside the window. Esc cancels.
 - Drags from outside hover as `DropFiles` or `DropText` (the names and text are unknown until the drop; a file list wins when a source offers both). The topmost target under the pointer decides; targets under a modal are ignored. A drop no target takes arrives as `EventDropFile` (`Files`) or `EventDropText` (`Text`).
 - Backends: X11 (XDND), Wayland and Win32 (an OLE `IDropTarget`; `WM_DROPFILES` stays as a fallback) report hover, the drop position, and files or text dropped from other applications. `dnd.go` is `App`-free (the boundary test checks it).
+
+## VirtualList and faster sorted Table
+`VirtualList` (`ui/virtuallist.go`) is a scrolling list whose rows the app draws itself through `Row(c, i, r)`; only the visible rows are asked for, so a million rows cost the same as twenty. `Len` gives the count, `RowH` or `FixedH` the logical height per row (0 means `Metrics.ControlH`). Scrolling is row-aligned. The widget draws selection, hover and the keyboard focus ring; the app draws the content. `Key` names a row so `Refresh` keeps the choice on its row when the data changes. Each visible row is a `RoleListItem` node for screen readers (`Name`, default "Row N").
+
+`Table.Refresh` with the default comparison parses and lower-cases each cell once before sorting (about 29 ms to 4 ms at 10,000 rows), then sorts stably.
