@@ -252,3 +252,6 @@ One API for drags inside the window and files from the file manager.
 `VirtualList` (`ui/virtuallist.go`) is a scrolling list whose rows the app draws itself through `Row(c, i, r)`; only the visible rows are asked for, so a million rows cost the same as twenty. `Len` gives the count, `RowH` or `FixedH` the logical height per row (0 means `Metrics.ControlH`). Scrolling is row-aligned. The widget draws selection, hover and the keyboard focus ring; the app draws the content. `Key` names a row so `Refresh` keeps the choice on its row when the data changes. Each visible row is a `RoleListItem` node for screen readers (`Name`, default "Row N").
 
 `Table.Refresh` with the default comparison parses and lower-cases each cell once before sorting (about 29 ms to 4 ms at 10,000 rows), then sorts stably.
+
+## Drop panel
+A `DropTarget` big enough to hold an icon (about three text rows tall, and wide) is drawn as a panel while a drag it takes is over the window: a translucent wash, a dashed border inset from the edge (`Metrics.DropDash`), a download icon and the hint beneath, all brighter under the pointer. Smaller targets keep the plain highlight. Register a target over a whole page or sub-window to make it a drop zone; a smaller target inside it still wins under the pointer (`ui/dnd_zone.go`).
