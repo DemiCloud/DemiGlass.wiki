@@ -163,6 +163,12 @@ Same pattern as Combo: Draw from the View, Event from its Event, one Tab stop ea
 
 Spin is a stepped number box (arrows, wheel, keys). Splitter lays out two panes and returns both rects; Pos survives window resizes. Tree draws TreeNode hierarchies with disclosure glyphs and keyboard navigation. `Tree.OnMenu(n)` returns context-menu items (n is nil on empty space; a right-click selects the node first). `TreeNode.Lazy` marks a node whose children load on first open: `Tree.OnExpand(n)` fires once, and may fill `n.Children` now or later. Switch is a toggle. All are Tab stops. CursorResizeV exists for horizontal dividers. Shell demo: Tabs page, third tab.
 
+## Card, StatTile, TitleBar
+
+`Card{Icon, Title}` is a titled panel on `Theme.Surface`: `Draw(c, r)` returns the inner rect and `Height(c, contentH)` gives the height that fits content of that height. `StatTile{Icon, Label, Value, Delta, OnClick}` is a one-figure tile (`Height(c)`, `Draw(c, r)`); with `OnClick` it hovers and acts as a button. Icons are short strings drawn as text (a symbol, emoji or Nerd Font glyph): the toolkit ships no icon set. Both render in a terminal with square corners.
+
+`TitleBar{Icon image.Image, Menu *MenuBar}` draws icon, menus and the caption buttons on one row of a borderless window. Set `Config.HitTest` to `bar.HitTest`: empty space drags, menus and buttons do not, and the toolkit adds the resize edges. Route events to `Menu.Event` yourself. `MenuBar.EndX()` is where the last label ends. In a terminal it is just the menu row.
+
 ## GroupBox, ScrollView, Toast, DatePicker
 
 GroupBox is a titled frame; Draw returns the inner rect. ScrollView clips and scrolls content: Draw returns the content rect, End draws the scroll bar; pass child widgets mouse events only where Visible is true. App.Toast (or Canvas.Toast) shows a transient message for 3s, up to 3 stacked. DatePicker shows a date and opens a popup calendar (arrows, PgUp/PgDn change month, Delete clears). Shell demo: Tabs page, Overview tab.
