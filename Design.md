@@ -69,7 +69,7 @@ type View interface {
 - `App`: `Show`, `Raise`, `SetTitle`, `Maximized`, `Position`, `Maximize`, `Restore`, `Minimize`, `Hide`, `SetTray(*Tray) bool` (opt-in notification-area icon with tooltip, menu and click; Windows, macOS (NSStatusItem, untested here) and Linux through StatusNotifierItem when a watcher is running; false in the TUI: keep a normal window), `WindowHandle`, `Scale`, `Invalidate`, `Every(d, fn) (stop)`, `Clipboard`, `SetClipboard`, `PushModal`, `PopModal`.
 - Events: `EventKeyUp`, `EventDropFile` (`Files` and the drop position `X`, `Y`) and `EventDropText` (`Text`), both only when no `DropZone` took them; `Event.Alt`, `Event.Repeat`; `KeyF10`, `KeyLAlt`, `KeyRAlt`.
 - Modals: a stack; only the top one gets input, the ones below are drawn dimmed (`Theme.Backdrop`). Esc closes the top unless its `Event` handles it; focus returns on close; an optional `Closed()` method on the View is called. `Dialog{Title, Body, BodySize, Left, Right}` with `DialogButton{Label, Do, Default, Cancel, Keep}`: Enter presses the default button, Esc the cancel one.
-- Menus: `MenuItem{Label, Shortcut, Separator, Disabled, Checked, CheckedFn, Radio, KeepOpen, Sub, Do}` (`CheckedFn` is asked on every draw, so bind it to your own state; `Radio` shows a dot instead of a tick; a chosen item closes the menu unless `KeepOpen`), `Canvas.OpenMenuItems`, `MenuBar{Menus}` (click, hover-switch, F10, Alt tap, arrow keys). `OpenMenu([]string)` is unchanged.
+- Menus: `MenuItem{Label, Shortcut, Separator, Disabled, Checked, CheckedFn, Radio, KeepOpen, Dot, Sub, Do}` (`Dot` is a status-light colour in the check column; also say it in the Label for those who cannot see colour; `CheckedFn` is asked on every draw, so bind it to your own state; `Radio` shows a dot instead of a tick; a chosen item closes the menu unless `KeepOpen`), `Canvas.OpenMenuItems`, `MenuBar{Menus}` (click, hover-switch, F10, Alt tap, arrow keys). `OpenMenu([]string)` is unchanged.
 - Buttons: `ButtonDanger` is for destructive actions (delete, discard); `Theme.ButtonDanger` colours it.
 - `Canvas.Status(s)` sets the status bar text for one frame (page mode only); `Canvas.App()`; `Canvas.Focus` takes a `*Field` or a `*TextArea`; both have `ReadOnly` and `Disabled`.
 
@@ -160,7 +160,7 @@ Same pattern as Combo: Draw from the View, Event from its Event, one Tab stop ea
 
 ## Spin, Splitter, Tree, Switch
 
-Spin is a stepped number box (arrows, wheel, keys). Splitter lays out two panes and returns both rects; Pos survives window resizes. Tree draws TreeNode hierarchies with disclosure glyphs and keyboard navigation. Switch is a toggle. All are Tab stops. CursorResizeV exists for horizontal dividers. Shell demo: Tabs page, third tab.
+Spin is a stepped number box (arrows, wheel, keys). Splitter lays out two panes and returns both rects; Pos survives window resizes. Tree draws TreeNode hierarchies with disclosure glyphs and keyboard navigation. `Tree.OnMenu(n)` returns context-menu items (n is nil on empty space; a right-click selects the node first). `TreeNode.Lazy` marks a node whose children load on first open: `Tree.OnExpand(n)` fires once, and may fill `n.Children` now or later. Switch is a toggle. All are Tab stops. CursorResizeV exists for horizontal dividers. Shell demo: Tabs page, third tab.
 
 ## GroupBox, ScrollView, Toast, DatePicker
 
