@@ -271,3 +271,7 @@ Colouring is a `Highlighter`, `func(lines []string) [][]Token`, one token slice 
 - `Grammar{Words, LineComments, BlockOpen/BlockClose, Quotes, RawQuote, Keyed, Sections, WordChars}` is a declarative highlighter for the common shapes (`Grammar.Highlight` is a `Highlighter`), so a new C-like or config language is one struct literal. `Words` and `MergeWords` build its word sets.
 
 Built in (`ui/codeblock.go`): go, json, toml (also ini, cfg, conf) and yaml. Anything else draws plain, which is also what a highlighter gets that returns the wrong number of lines.
+
+## Localization
+
+`Config.Strings` (`ui.Strings`) translates the text the toolkit shows itself: the edit menu (Undo to Select All, Copy all), file dialog titles, and `Calendar` (month and weekday names, long and short, plus the `time.Format` layouts for the header and the spoken day name; the layout words January, Jan and Monday take their names from the table). Empty fields stay English; `EnglishStrings()` is the base to copy. The table is process-wide, set once by `New`. Dialog buttons and other strings are still to migrate; right-to-left text (bidi) is deferred.
