@@ -281,4 +281,4 @@ Built in (`ui/codeblock.go`): go, json, toml (also ini, cfg, conf) and yaml. Any
 
 ## Localization
 
-`Config.Strings` (`ui.Strings`) translates the text the toolkit shows itself: the edit menu (Undo to Select All, Copy all), file dialog titles, and `Calendar` (month and weekday names, long and short, plus the `time.Format` layouts for the header and the spoken day name; the layout words January, Jan and Monday take their names from the table). Empty fields stay English; `EnglishStrings()` is the base to copy. The table is process-wide, set once by `New`. Right-to-left text (bidi) is deferred.
+`Config.Strings` (`ui.Strings`) translates the text the toolkit shows itself: the edit menu (Undo to Select All, Copy all), file dialog titles, and `Calendar` (month and weekday names, long and short, plus the `time.Format` layouts for the header and the spoken day name; the layout words January, Jan and Monday take their names from the table). Empty fields stay English; `EnglishStrings()` is the base to copy. The table is process-wide, set once by `New`. The gallery shows it with `-lang fr` (examples/gallery/french.go). Right-to-left text (bidi) is deferred.
