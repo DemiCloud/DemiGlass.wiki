@@ -165,7 +165,7 @@ Spin is a stepped number box (arrows, wheel, keys). Splitter lays out two panes 
 
 ## Card, StatTile, TitleBar
 
-`Card{Icon, Title}` is a titled panel on `Theme.Surface`: `Draw(c, r)` returns the inner rect and `Height(c, contentH)` gives the height that fits content of that height. `StatTile{Icon, Label, Value, Delta, OnClick}` is a one-figure tile (`Height(c)`, `Draw(c, r)`); with `OnClick` it hovers and acts as a button. Icons are short strings drawn as text (a symbol, emoji or Nerd Font glyph): the toolkit ships no icon set. Both render in a terminal with square corners.
+`Card{Icon, Title}` is a titled panel on `Theme.Surface`: `Draw(c, r)` returns the inner rect and `Height(c, contentH)` gives the height that fits content of that height. `StatTile{Icon, Label, Value, Delta, OnClick}` is a one-figure tile (`Height(c)`, `Draw(c, r)`); with `OnClick` it hovers and acts as a button. Icons are short strings drawn as text (a symbol, emoji or Nerd Font glyph), or an `Image image.Image` with an alpha channel drawn a text line high as a mask tinted by the theme (Card muted, StatTile accent); the toolkit ships no icon set. A terminal shows the string. `Canvas.Image(img, x, y, size, tint)` is the public primitive (zero tint draws the image as is; keep passing the same image value, it is uploaded once). Both render in a terminal with square corners.
 
 `TitleBar{Icon image.Image, Menu *MenuBar}` draws icon, menus and the caption buttons on one row of a borderless window. Set `Config.HitTest` to `bar.HitTest`: empty space drags, menus and buttons do not, and the toolkit adds the resize edges. Route events to `Menu.Event` yourself. `MenuBar.EndX()` is where the last label ends. In a terminal it is just the menu row.
 
