@@ -15,6 +15,7 @@ s.Move(x, y); s.Key(sc, "ctrl"); s.Type("text")
 
 - `Find`/`Has`/`ClickText`/`Hover` match the topmost text equal to the argument, else containing it. A missing text returns an error that lists what is on screen.
 - The accessibility tree is there too: `s.Nodes()`, `s.FindNode(ui.RoleButton, "Save")`, `s.Invoke(ui.RoleCheckBox, "Dark")` (what a screen reader's activate does) and `s.Tree()` (one line per node). Find controls by role and name rather than by position.
+- Window-level calls, for a program that must not take the user's focus: `s.Resize(w, h)` (runs `OnResize`), `s.Image()` (the last frame as an `image.Image`; `s.PNG(path)` writes it), `s.Close()` (as the close button: `Config.State` is brought up to date, then `OnClose` runs, once) and `s.Closed()`. `Sim` is exported, so another module's tests can use it; no display is needed.
 - `Sim.App()` is the real App, for anything else (for example `Sim.App().cursor`, the pointer shape the page asked for).
 - Table tests live in `ui/table_test.go`: sorting, filtering, keys, layout, the resize hitbox and cursor, and 50,000 rows against a time limit.
 - Frames run synchronously on the caller's goroutine; `Post` calls run on each frame.
