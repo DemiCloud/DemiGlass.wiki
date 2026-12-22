@@ -80,9 +80,9 @@ type View interface {
 - Sort: a header click cycles ascending, descending, neutral (data order, no arrow). Numbers compare as numbers, text without case, or set `Less`. Every sortable column reserves the arrow's room, so labels never move. `SortBy(col, desc)` (-1 for neutral), `SortState()`.
 - Filter: `SetFilter(s)` keeps rows where any shown cell contains `s`. `Shown()` counts them; `ShownRows()` gives their data row indices in display order (a copy).
 - Selection: click, Ctrl+click, Shift+click and drag, plus Up, Down, PageUp, PageDown, Home, End (Shift extends), Ctrl+A, Esc. `Selected()`, `Select(rows...)`, `SelectAll()`, `Cursor()`, `ScrollTo(row)`. Rows are data indexes. Set `Key(row)` to a stable identity and the selection and cursor follow their rows through `Refresh` when rows are added, removed or reordered.
-- Columns: drag a header to reorder, drag its right edge (a hitbox about 8 px wide) to resize, double-click the edge to fit the widest cell, right-click a header to show or hide columns. The pointer becomes a left-right arrow over an edge. `Layout()` and `SetLayout(s)` save and restore order, widths, visibility and sort as one string; `ColumnOrder`, `SetColumnOrder` do the order alone.
+- Columns: drag a header to reorder, drag its right edge (a hitbox about 8 px wide) to resize, double-click the edge to fit the widest cell, right-click a header to show or hide columns. The pointer becomes a left-right arrow over an edge. `Layout()` and `SetLayout(s)` save and restore order, widths, visibility and sort as one string, matching columns by `Title` so a layout saved by an older version still applies (new columns go last); `ColumnItems()` is the header menu's show/hide list for an app menu; `ColumnOrder`, `SetColumnOrder` do the order alone.
 - Copy: Ctrl+C copies the selected rows (the cursor row if none), shown columns only. `TSV(header)` and `CSV(header)` return every shown row as text, led by the column titles when `header` is true.
-- `OnOpen(row)` is a double click or Enter, `OnMenu(row)` returns the context menu items (-1 for empty space).
+- `OnOpen(row)` is a double click or Enter; `OnOpenCell(row, col)` is the same with the column (an index into `Columns`; for Enter, the last one clicked), `OnMenu(row)` returns the context menu items (-1 for empty space).
 
 ### Cursor
 
@@ -167,7 +167,7 @@ Spin is a stepped number box (arrows, wheel, keys). Splitter lays out two panes 
 
 `Card{Icon, Title}` is a titled panel on `Theme.Surface`: `Draw(c, r)` returns the inner rect and `Height(c, contentH)` gives the height that fits content of that height. `StatTile{Icon, Label, Value, Delta, OnClick}` is a one-figure tile (`Height(c)`, `Draw(c, r)`); with `OnClick` it hovers and acts as a button. Icons are short strings drawn as text (a symbol, emoji or Nerd Font glyph), or an `Image image.Image` with an alpha channel drawn a text line high as a mask tinted by the theme (Card muted, StatTile accent); the toolkit ships no icon set. A terminal shows the string. `Canvas.Image(img, x, y, size, tint)` is the public primitive (zero tint draws the image as is; keep passing the same image value, it is uploaded once). Both render in a terminal with square corners.
 
-`TitleBar{Icon image.Image, Menu *MenuBar}` draws icon, menus and the caption buttons on one row of a borderless window. Set `Config.HitTest` to `bar.HitTest`: empty space drags, menus and buttons do not, and the toolkit adds the resize edges. Route events to `Menu.Event` yourself. `MenuBar.EndX()` is where the last label ends. In a terminal it is just the menu row.
+`TitleBar{Icon image.Image, Tip string, Menu *MenuBar}` draws icon, menus and the caption buttons on one row of a borderless window. Set `Config.HitTest` to `bar.HitTest`: empty space drags, menus and buttons do not, and the toolkit adds the resize edges. Route events to `Menu.Event` yourself. `MenuBar.EndX()` is where the last label ends. In a terminal it is just the menu row.
 
 ## GroupBox, ScrollView, Toast, DatePicker
 
