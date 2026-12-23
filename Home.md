@@ -4,4 +4,4 @@ Simple, fast, cross-platform GUI toolkit for Go, no cgo. Win32-style controls.
 
 Pages: [Packages](Packages) · [Design](Design) · [Roadmap](Roadmap) · [Terminal backend](Terminal-Backend)
 
-Repo: https://github.com/DemiCloud/DemiGlass
+Repo: https://github.com/DemiCloud/DemiGlass (MIT licence)
