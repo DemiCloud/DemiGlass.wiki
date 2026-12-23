@@ -234,9 +234,10 @@ The 2px accent focus ring on Radio, Switch and Slider is drawn only when the con
 
 ## Editable Combo, Label, Tooltip, triple-click
 
-- `Combo.Editable`: type into the box; the list filters as you type. Enter commits the chosen item or the typed text (`OnChange(-1)` for free text); Esc reverts.
+- `Combo.Editable`: type into the box; the list filters as you type. The text is edited like a `Field`: caret (also when empty), selection (drag, double-click word, triple-click all), Ctrl+A/C/X/V/Z/Y. A click on the text places the caret; only the arrow opens the list. A focused box shows its text selected, so typing replaces it. Enter commits the chosen item or the typed text (`OnChange(-1)` for free text); Esc reverts.
 - `Combo.Filter`: the same filtering with no free text. Enter takes the highlighted match (the first, or the one the arrow keys are on); Esc, or leaving with text that is not a whole item, puts the chosen item back. With both set, free text is allowed.
 - Drop-down lists (`Combo`, `Canvas.OpenPopup`, Table choice editors) show at most 10 rows and scroll (wheel, arrow keys keep the item in view, scroll bar). They open under the control, or above it when that has more room, and never cover it. The scroll bar cannot be dragged yet.
+- A click that hits no `Field` ends text focus on the page and inside modals (only an open popup keeps it, so edit-menu clicks work).
 - `Combo` and `Canvas.Focus`: a `*Combo` is `Focusable`, so a dialog can put its first focus on one.
 - `Label{Text, Bold, Muted, Wrap}.Draw(c, x, y, w)` returns its height.
 - `Canvas.Tooltip(r, text)`: shown after 500ms of rest over r; move, click or key dismisses it.
