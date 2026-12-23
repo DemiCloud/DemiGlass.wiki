@@ -28,6 +28,10 @@ Opt-in: build with `-tags tui` (adds tcell; default builds do not link it). Then
 - Ctrl+Z suspends the program like a shell job and redraws on `fg`. In a focused text field or text area it stays undo. Unix only.
 - Mouse and the clipboard (OSC 52) work where the terminal supports them. Ctrl+click toggles a table row; Alt+click extends the selection like Shift+click, which most terminals keep for their own text selection.
 
+## Drag and drop
+
+Drags inside the window use the mouse as in a window. A terminal has no drag from another application: a dropped file is pasted as its path. When a bracketed paste is made only of existing absolute paths (quoted, backslash-escaped, or `file://` links), a `DropZone` that takes files under the pointer receives it as a drop; otherwise, or with no such zone, it is `EventText` as before, so pasting a path into a text field still works.
+
 ## Exit
 
 Run owns the alternate screen. Closing the window, SIGTERM and SIGHUP all restore the terminal.
