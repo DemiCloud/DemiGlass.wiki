@@ -13,4 +13,4 @@ Where DemiGlass stands against what a long-term dependency needs. Pre-1.0: order
 | Testing | `Sim` for widgets; backend tests against a fake Wayland compositor; real-window tests opt in (`DEMIGLASS_TEST_WINDOWS=1`). | CI on Linux (Xvfb) and Windows; screenshot checks; macOS runner with its backend. |
 | Developer experience | Small apps are quick; the gallery example is the reference. | Let Doszer and AproPoEs drive the list; document each widget. |
 | Wayland | Server-side frame, resize band, clipboard (text), file drop, fractional scale, dead keys. | Client-drawn frame for GNOME, horizontal wheel, fullscreen, non-text clipboard. |
-| macOS | Experimental Cocoa backend (purego), cross-compiled only. | Run it on a Mac: keyboard, IME, native menu bar. |
+| macOS | Cocoa backend (purego): native title bar and traffic lights, Retina scale, mouse and keyboard; run by testers on Apple Silicon and Intel; `scripts/macos-app.sh` builds the `.app` zips. | IME (NSTextInputClient), native menu bar, resize cursors, a transparent title bar variant. |

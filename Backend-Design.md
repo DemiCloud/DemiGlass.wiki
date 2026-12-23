@@ -1,6 +1,6 @@
 # Backend design
 
-Status: Windows (Win32) and Linux (Wayland and X11) are implemented and build to a single static binary. macOS has a Cocoa backend (see ui/COCOA_DESIGN.md).
+Status: Windows (Win32) and Linux (Wayland and X11) are implemented and build to a single static binary. macOS has a Cocoa backend, tested by hand on Apple Silicon and Intel Macs (see ui/COCOA_DESIGN.md).
 
 Goal: single static binary, no cgo, no companion libraries.
 
