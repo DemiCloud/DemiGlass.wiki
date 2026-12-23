@@ -236,6 +236,8 @@ The 2px accent focus ring on Radio, Switch and Slider is drawn only when the con
 
 - `Combo.Editable`: type into the box; the list filters as you type. Enter commits the chosen item or the typed text (`OnChange(-1)` for free text); Esc reverts.
 - `Combo.Filter`: the same filtering with no free text. Enter takes the highlighted match (the first, or the one the arrow keys are on); Esc, or leaving with text that is not a whole item, puts the chosen item back. With both set, free text is allowed.
+- Drop-down lists (`Combo`, `Canvas.OpenPopup`, Table choice editors) show at most 10 rows and scroll (wheel, arrow keys keep the item in view, scroll bar). They open under the control, or above it when that has more room, and never cover it. The scroll bar cannot be dragged yet.
+- `Combo` and `Canvas.Focus`: a `*Combo` is `Focusable`, so a dialog can put its first focus on one.
 - `Label{Text, Bold, Muted, Wrap}.Draw(c, x, y, w)` returns its height.
 - `Canvas.Tooltip(r, text)`: shown after 500ms of rest over r; move, click or key dismisses it.
 - Field and TextArea: triple-click selects the whole text (Field) or line (TextArea). Dragging a selection past the top or bottom of a TextArea scrolls it.
