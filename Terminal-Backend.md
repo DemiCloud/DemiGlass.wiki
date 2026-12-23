@@ -12,6 +12,10 @@ Opt-in: build with `-tags tui` (adds tcell; default builds do not link it). Then
 
 `DEMIGLASS_GLYPHS` picks the glyph set: unset is plain Unicode; `extended` adds rounded switches and progress bars and round knobs (needs a terminal font with those glyphs; one place to get them is Nerd Fonts); `ascii` forces ASCII stand-ins. ASCII is automatic on the Linux console, dumb terminals (`TERM=linux|dumb|vt100|vt102|vt220`) and non-UTF-8 character sets.
 
+## Images
+
+`Canvas.Image` reserves the cells under the picture and fills them with `▒`. Where the terminal answers Sixel in its device attributes, the picture is drawn over those cells (Plan 9 256-colour palette, dithered, transparent background) and redrawn only when the cells under it change; if anything is drawn over it, such as a popup, the placeholder shows instead. The probe runs once before the screen is taken (Sixel, Kitty graphics, cell pixel size) and is skipped under tmux or screen and off a TTY. `DEMIGLASS_TUI_SIXEL=0|1`, `_KITTY`, `_TRUECOLOR` override it, `DEMIGLASS_TUI_PROBE=0` skips it. Tinted masks (icons) draw nothing; Kitty and iTerm2 graphics are not used yet.
+
 ## Layout in cells
 
 `Canvas.Cells()` tells a view it is on a grid. `Canvas.Cols(px, cols)` and `Canvas.Rows(px, rows)` give the pixel size in a window and a whole number of cells in a terminal, so one tree lays out in both.
