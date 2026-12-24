@@ -36,4 +36,4 @@ Drags inside the window use the mouse as in a window. A terminal has no drag fro
 ## Exit
 
 Run owns the alternate screen. Closing the window, SIGTERM and SIGHUP all restore the terminal.
-- `Graph` draws for the grid: nodes are one-row blocks (glyph inside, badge above the right edge, label below), edges are line glyphs (`─ │ ╲ ╱`, dashed and heavy variants).
+- `Graph` draws for the grid: nodes are one-row blocks (glyph inside, badge above the right edge, label placed below, above or beside so it never overlaps a node or another label, shortened to fit), edges are line glyphs (`─ │ ╲ ╱`, dashed and heavy variants).
