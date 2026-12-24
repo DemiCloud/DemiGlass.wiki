@@ -61,7 +61,7 @@ type View interface {
 - `Canvas` (immediate-mode, valid inside `Draw`): `Fill`, `Round`, `Outline`, `Text`, `MonoText`, `TextWidth`, `LineHeight`, `Wrap`, `Ellipsize`, `Button`, `Checkbox`, `Field`, `TextArea`, `Focus`, `Scrollbar`, `Tooltip`, `OpenMenu`, `OpenPopup`, `Say`, `OnClick`, `Hovered`, `PushClip`, `PopClip`, `SelText`, `Px`, `Cols`, `Rows`, `Cells`, `RowHeight`, `Mouse`, `Theme`. `Cols(px, cols)` and `Rows(px, rows)` give a size in pixels in a window and in whole character cells in a terminal; `Cells()` says which.
 - `Field` (single line: `Text`, `Placeholder`, `OnEnter`, `OnChange`, `Nav`, `Set`) and `TextArea` (`NewTextArea`, `Set`, `Text`, `Insert`) hold their own state.
 - `Theme` is a struct of `RGBA` colours plus `ControlH`; `DefaultTheme()` is the dark palette.
-- `Rect`, `Size`, `RGBA`, `Event`, `EventKind`, `Key*` scancodes, `Button*` styles.
+- `Rect`, `Size`, `RGBA`, `Event`, `EventKind`, `Key*` scancodes (the whole USB HID keyboard page: letters, digits, F1 to F24, keypad, modifiers; `ui/keys.go`), `App.SetCursorVisible`, `Button*` styles.
 
 ### Shell, loop, modals, menus (additive)
 
