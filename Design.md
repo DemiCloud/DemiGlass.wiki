@@ -60,7 +60,7 @@ type View interface {
 - `App`: `New`, `AddPage`, `Run`, `Post(fn)` (runs `fn` on the UI goroutine, wakes the loop), `Quit`, `SetTheme`.
 - `Canvas` (immediate-mode, valid inside `Draw`): `Fill`, `Round`, `Outline`, `Text`, `MonoText`, `TextWidth`, `LineHeight`, `Wrap`, `Ellipsize`, `Button`, `Checkbox`, `Field`, `TextArea`, `Focus`, `Scrollbar`, `Tooltip`, `OpenMenu`, `OpenPopup`, `Say`, `OnClick`, `Hovered`, `PushClip`, `PopClip`, `SelText`, `Px`, `Cols`, `Rows`, `Cells`, `RowHeight`, `Mouse`, `Theme`. `Cols(px, cols)` and `Rows(px, rows)` give a size in pixels in a window and in whole character cells in a terminal; `Cells()` says which.
 - `Field` (single line: `Text`, `Placeholder`, `OnEnter`, `OnChange(text)`, `Nav`, `Set`) and `TextArea` (`NewTextArea`, `Set`, `Text`, `Insert`) hold their own state.
-- `Theme` is a struct of `RGBA` colours plus `ControlH`; `DefaultTheme()` is the dark palette.
+- `Theme` is a struct of `RGBA` colours plus `ControlH`; `DarkTheme()` is the default.
 - `Rect`, `Size`, `RGBA`, `Event`, `EventKind`, `Key*` scancodes (the whole USB HID keyboard page: letters, digits, F1 to F24, keypad, modifiers; `ui/keys.go`), `App.SetCursorVisible`, `Button*` styles.
 
 ### Shell, loop, modals, menus (additive)
@@ -185,6 +185,14 @@ GroupBox is a titled frame; Draw returns the inner rect. ScrollView clips and sc
 ## Separator, Link, Expander, ContextMenu, typed Spin
 
 Separator is a 1px rule. Link is accent text, underlined on hover (CursorHand), a Tab stop. Expander is a disclosure header (reuses the Tree triangle); the caller draws the body only when Open. Canvas.ContextMenu(r, items) opens the normal popup menu on a right click inside r; call it before drawing the content in r. Spin accepts typed numbers: click the text or type digits, Enter commits (clamped), Esc cancels. Shell demo: Tabs page, Overview tab.
+
+## Graph
+
+`ui.Graph` (`ui/graph.go`) is an interactive node-link diagram, built for a network map. Nodes are `GraphNode{ID, Label, Color, Icon, Glyph, Size, Dashed, Badge, Pinned, X, Y, Data}`: colour fills the disc, `Icon` (an `image.Image`) or `Glyph` (text) sits in it, `Dashed` draws a dashed outline (say for a guessed device class) and `Badge` is a small corner dot (say up or down). Edges are undirected `GraphEdge{From, To, Color, Width, Dashed}` by node ID; an edge whose node is missing is kept and drawn once the node exists.
+
+`SetNode`, `SetEdge`, `RemoveNode`, `RemoveEdge` are O(1) map work (`RemoveNode` reindexes) and the layout reacts incrementally, so call them per scan result. An updated node keeps its place and pin. `Layout` is `GraphForce` (grid-bucketed repulsion, spring edges, cooling until it settles, one round a frame above 800 nodes) or `GraphRadial` (BFS rings from `Root`, sectors sized by subtree, nodes ease to their targets, unreachable ones on an outer ring). Dragging a node pins it and calls `OnMove` on release; `SetPos` and `Unpin` do the same from code.
+
+The view fits all nodes until the user pans or zooms; `Fit` or `0` fits again. The wheel zooms about the pointer, dragging the background pans. Click selects (`OnChange`), double click or Enter calls `OnActivate`, right click or Menu calls `OnContext(id, x, y)` (id empty on the background), arrows select the nearest node that way. Labels hide below zoom 0.5 unless selected or hovered; the tooltip is the label or `OnHover(id)`. Lines are runs of `Fill` rects since the canvas has no line primitive. There is no pinch event, so zoom is wheel and `+`/`-`. For a11y there is one Graph node plus a list item per visible node (up to 200). The gallery shows it on the Map tab.
 
 ## Timeline
 
