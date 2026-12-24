@@ -26,6 +26,7 @@ Opt-in: build with `-tags tui` (adds tcell; default builds do not link it). Then
 - Bracketed paste arrives as one `EventText`, so it never triggers shortcuts or Enter.
 - F10, or `Config.MenuKey`, opens the menu bar's first menu (some terminals keep F10).
 - Ctrl+Z suspends the program like a shell job and redraws on `fg`. In a focused text field or text area it stays undo. Unix only.
+- `App.RunAttached(name, args...)` hands the terminal to a command (a `sudo` or `ssh` password prompt), waits, then repaints. Other backends return an error; use `RunInTerminal` there.
 - Mouse and the clipboard (OSC 52) work where the terminal supports them. Ctrl+click toggles a table row; Alt+click extends the selection like Shift+click, which most terminals keep for their own text selection.
 
 ## Drag and drop
@@ -35,3 +36,4 @@ Drags inside the window use the mouse as in a window. A terminal has no drag fro
 ## Exit
 
 Run owns the alternate screen. Closing the window, SIGTERM and SIGHUP all restore the terminal.
+- `Graph` draws for the grid: nodes are one-row blocks (glyph inside, badge above the right edge, label below), edges are line glyphs (`─ │ ╲ ╱`, dashed and heavy variants).
