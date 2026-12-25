@@ -12,5 +12,5 @@ Where DemiGlass stands against what a long-term dependency needs. Pre-1.0: order
 | Drag and drop | `DragSource` / `DropTarget` for drags inside the window and files from the file manager, with a drop-zone overlay; hover and drop of files and text from other applications on X11, Wayland and Win32. | Drag images; dragging out of the window to other applications. |
 | Testing | `Sim` for widgets; backend tests against a fake Wayland compositor; real-window tests opt in (`DEMIGLASS_TEST_WINDOWS=1`). | CI on Linux (Xvfb) and Windows; screenshot checks; macOS runner with its backend. |
 | Developer experience | Small apps are quick; the gallery example is the reference. | Let Doszer and AproPoEs drive the list; document each widget. |
-| Wayland | Server-side frame or toolkit-drawn title bar (GNOME), fullscreen, resize band, clipboard (text), file drop, fractional scale, dead keys. | Input method, non-text clipboard. |
+| Wayland | Server-side frame or toolkit-drawn title bar (GNOME), fullscreen, resize band, clipboard (text and image), file drop, fractional scale, dead keys. | Input method. |
 | macOS | Cocoa backend (purego): native title bar and traffic lights, Retina scale, mouse and keyboard; run by testers on Apple Silicon and Intel; `scripts/macos-app.sh` builds the `.app` zips. | native menu bar, resize cursors, a transparent title bar variant. |
